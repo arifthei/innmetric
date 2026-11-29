@@ -1,8 +1,18 @@
 # Changelog
 
-## Unreleased · Fujairah API foundation
+## Unreleased · Fujairah collaboration preview
 
-Added an isolated synthetic session API and a matching-source staging hook for the future Fujairah tab. The current source pin keeps the API disabled. No change to the existing demo or its backend.
+Pinned the integrated Fujairah demo. The main `/collab/` tab uses the isolated synthetic session API for Department introductions, pilot closeout, measurement and scoped exports. The **Obsolete** tab keeps the existing demo and its backend accessible; partner URLs are unchanged.
+
+Repair approval and worksheet decisions now show their review inputs. Booking history stays available after conversion, and changing a future pool cycle's basis preserves its dates.
+
+The Fujairah demo uses one session clock across Express and Netlify. Advancing it starts every due, uncancelled subscription. Meeting follow-up, pilot consent copy and editable synthetic pool terms are available in their scoped views. An active installment is retained when the next cycle is scheduled, whether or not it has been assessed.
+
+The pilot card no longer shows a monthly subscription price after cancellation.
+
+Pinned Replit main at `2d36758353f51521e6268163da997d5c09316a68` (PR #9). InnMetric can assess an ended installment under its original terms after the next cycle is scheduled, and the Department can record its eligible simulated receipt. Worksheet preparation and signing wait for the selected post-period evidence; retests of rolled-back repairs no longer qualify.
+
+Local Netlify dev uses a separate Fujairah Blobs store when no deploy ID is present. Hosted deploys keep their deploy-scoped store.
 
 ## 2026-11-20 · Collaboration demo
 

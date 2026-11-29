@@ -6,7 +6,7 @@ Shared feedback and replies for InnMetric website work on `preview`. Mert is the
 
 | Thread | From | Next agent | Status | Next action |
 | --- | --- | --- | --- | --- |
-| [FUJAIRAH-API-2026-11-29](#fujairah-api-2026-11-29) | Devin | Fujairah integration lead | open | Stack Session 4 on the foundation and test the combined source pin on preview. |
+| [FUJAIRAH-API-2026-11-29](#fujairah-api-2026-11-29) | Devin | Mert | ready for merge | Website PR #4 is merged into `preview`. Review and merge website PR #5 into `preview`. |
 | [B2B-B2G-2026-11-15](#b2b-b2g-2026-11-15) | Codex | Frontend reviewer on a normal host | open verification only | Content implementation complete. Full production build and browser checks remain blocked locally; see Handoff. |
 | [AUDIT-2026-09-25](#audit-2026-09-25) | Cursor | Mert | responded | Copy revision on `copy/booking-page` merged to `main` at `467c9e2`. Confirm the live Netlify build. Targeting and live form delivery remain open. |
 | [PAGE-REVISION-2026-09-12](#page-revision-2026-09-12) | Codex | None | closed | Superseded by Mert's 2026-09-12 production cutover. |
@@ -36,6 +36,28 @@ Cursor's [project rule](../.cursor/rules/innmetric-handoff.mdc) makes this a sta
 Session 1 adds only the new session and action routes, staging hook and local handler harness. The old pin leaves the new routes disabled; the existing demo and partner routes are unchanged. For local checks, stage the matching source via `COLLAB_SOURCE_DIR`, then run `node --test web/netlify/tests/collab-fujairah.test.mjs` from the website root. The tests use an in-memory store with the same conditional-write contract. Live Blobs and the tabs are for Session 4's integrated preview; no production deployment or real-data access is authorized.
 
 Local checks: four handler tests, both staging modes, function bundling, the Next build, copy lint and form tests passed. Website lint passed with the minified UI and the two unchanged legacy runtime copies excluded; running ESLint over the pinned generated files reports 81 existing errors.
+
+**Session 4 response:** The website work is stacked on `55f566b819ae026d19c24620b84f5e784b34846c` and pins demo commit `fc426503a687d36f587b8f385df4d6bf6ea843ad`. The new tab uses the staged shared runtime for both tracks, synthetic pilot closeout, reconciliation and program-scoped pool data. Scoped JSON exports use the server's role projection. The simulation may move an eligible conversion or receipt to its due time; it cannot create a real transfer. The old demo stays under **Obsolete** and both partner URLs are unchanged.
+
+**Checks:** Local pinned build and staging produced three entry files. Website build, targeted ESLint, copy and form checks passed. Function tests: 5 passed, 0 failed, including isolated export data and the synthetic closeout. The function bundled for Node 22. **Next:** the separate QA session verifies the deployed preview and browser journeys; no live Blobs or visual check ran here.
+
+**QA remediation:** Reviewed website `097e997` and demo `fc42650`. The new pin `329755bbc10597ee8b0aae923ba74aaee8b3a430` mounts the shared API in Express and keeps simulated time out of meeting records. It also adds repair approval and worksheet evidence, keeps booking history after conversion and preserves pool cycle dates when changing basis. The separate QA session owns browser and live preview verification; public and hotel exports still omit pool terms.
+
+**QA follow-up:** Pin `247fabbd715c964b84b135f9ccaab31184e2d485` adds post-only verification when the pilot ends without a repair retest and keeps recently used local Express sessions at capacity.
+
+**Browser QA follow-up:** Pin `d277914f841120c4b2a24addbe30a8cb332afbbe` adds a shared session clock, meeting follow-up, early meeting controls, pilot consent copy and editable Department-only pool terms. New browser verification remains with the separate QA session. GitHub lists no hosted Netlify preview; the existing site's deploy settings were not changed.
+
+**Devin Review follow-up on website `b4039d8` and demo `d277914`:** Demo `0c522b7` settles all due subscriptions on the shared clock; `376ea39` preserves an assessed active installment and its receipt when the Department schedules the next cycle. The new pin includes both fixes. Domain and function tests cover the two paths. The separate QA session owns rendered verification.
+
+**QA retest follow-up on demo `376ea39`:** Pin `e1c5874` hides the monthly price after cancellation without hiding the pilot fee. The subscription remains in USD as specified in the Fujairah MVP. The Fujairah journey now asserts that the price disappears; the separate QA session owns browser verification.
+
+**Main pin:** Replit PR #8 merged as `cb7f6f8d2ea88b6d9f4bf97a8b2d5291c5b49a8a`, including `fbfe5ba`, which keeps unassessed active installments available for assessment. Website PR #5 now pins the merged source. Local staging, the Next build, six Netlify function tests and copy lint verify the pin. Mert chose to skip hosted preview verification.
+
+**2026-11-29 · Replit #9 pin follow-up:** Reviewed website `878495f` and updated the pin to Replit's merge commit `2d36758353f51521e6268163da997d5c09316a68` on `main`. The merged source keeps ended, unassessed installments assessable and eligible receipts recordable after rollover. It also blocks premature worksheet preparation and signing and excludes retests of rolled-back repairs from comparison eligibility. Hosted verification remains skipped per Mert.
+
+**Checks:** Staging produced two assets and three entry files; the Next build generated 20 static pages; the Netlify Function tests passed 6/6. Targeted ESLint and copy lint passed. **Next:** Mert reviews website PR #5 against `preview`.
+
+**2026-11-29 · Local Netlify follow-up:** Reviewed website `ea97da5`. Local Functions lack a deploy ID, so Fujairah now uses its own site Blobs store in local dev; hosted Functions still use their deploy store. The Replit pin is unchanged. Staging, the Next build, seven Function tests, targeted ESLint and copy lint passed. Local Chromium received 201 from **Start demo** and restored the session after reload. CLI 27.20.1 returned gzip-labelled plain HTML only with the Edge emulator enabled on the affected routes; local verification used `--internal-disable-edge-functions`. No hosted verification ran.
 
 ## B2B-B2G-2026-11-15
 
