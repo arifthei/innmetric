@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased · Fujairah API foundation
+
+Added an isolated synthetic session API and a matching-source staging hook for the future Fujairah tab. The current source pin keeps the API disabled. No change to the existing demo or its backend.
+
 ## 2026-11-20 · Collaboration demo
 
 Shortened the hotel, tourism and partner pitches. Netlify now builds the hotel case and its API from the same source revision.

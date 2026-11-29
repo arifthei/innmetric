@@ -1,0 +1,159 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import { fujairah } from "../collab-runtime/fujairah-runtime.mjs";
+import { config, createFujairahHandler } from "../functions/collab-fujairah.mjs";
+
+const base = "https://demo.example/collab/api/fujairah";
+const time = "2026-11-29T09:00:00.000Z";
+const propertyId = "hotel-cove";
+const serviceId = "hotel-dune";
+
+function uuid(number) {
+  return `00000000-0000-4000-8000-${String(number).padStart(12, "0")}`;
+}
+
+function harness({ domain = fujairah } = {}) {
+  const records = new Map();
+  let nextId = 0;
+  let nextKey = 99;
+  let storeCalls = 0;
+  const store = {
+    async getWithMetadata(id) {
+      const record = records.get(id);
+      return record ? structuredClone(record) : null;
+    },
+    async setJSON(id, data, condition) {
+      const prior = records.get(id);
+      if (condition.onlyIfNew ? prior : !prior || condition.onlyIfMatch !== prior.etag) {
+        return { modified: false };
+      }
+      records.set(id, { data: structuredClone(data), etag: String(data.version) });
+      return { modified: true };
+    },
+  };
+  const handle = createFujairahHandler({
+    domain,
+    getStore: () => { storeCalls += 1; return store; },
+    newId: () => uuid(++nextId),
+    now: () => time,
+  });
+
+  function send(path, { role, sessionId, method = "GET", body, contentType = "application/json" } = {}) {
+    const headers = new Headers();
+    if (role) headers.set("X-Fujairah-Role", role);
+    if (sessionId) headers.set("X-Fujairah-Session", sessionId);
+    if (body !== undefined) headers.set("Content-Type", contentType);
+    return handle(new Request(base + path, { method, headers, body }));
+  }
+
+  function open() {
+    return send("/sessions", { method: "POST" });
+  }
+
+  function envelope(type, expectedVersion, payload = {}, property = propertyId) {
+    return { type, propertyId: property, expectedVersion, idempotencyKey: uuid(++nextKey), payload };
+  }
+
+  function act(sessionId, input, role) {
+    return send("/actions", { sessionId, role, method: "POST", body: JSON.stringify(input) });
+  }
+
+  return { send, open, envelope, act, records, storeCalls: () => storeCalls };
+}
+
+async function expectStatus(response, status, code) {
+  assert.equal(response.status, status);
+  const body = await response.json();
+  if (code) assert.equal(body.code, code);
+  return body;
+}
+
+test("records Department introduction and a senior-management meeting on the meeting track", async () => {
+  assert.ok(fujairah, "Stage a matching demo checkout with the Fujairah package first.");
+  const api = harness();
+  const initial = await expectStatus(await api.open(), 201);
+  assert.equal(initial.dataMode, "synthetic");
+  assert.equal(initial.contractVersion, 1);
+  const { sessionId } = initial;
+  for (const [type, version, payload, role, property] of [
+    ["enrollment.select_track", 0, { track: "meeting" }],
+    ["enrollment.select_track", 1, { track: "service" }, undefined, serviceId],
+    ["introduction.request", 2, {}],
+    ["introduction.record", 3, {}, "department"],
+    ["meeting.schedule", 4, { scheduledAt: time }],
+    ["meeting.record", 5, {
+      participantRoles: ["general_manager", "department_liaison"],
+      topics: ["collaboration"],
+      learnings: ["process_exchange"],
+      followUp: "share_summary",
+      outcome: "knowledge_exchange",
+    }],
+  ]) {
+    const view = await expectStatus(await api.act(sessionId, api.envelope(type, version, payload, property), role), 200);
+    assert.equal(view.version, version + 1);
+  }
+  const response = await api.send("/session", { sessionId, role: propertyId });
+  assert.equal(response.headers.get("cache-control"), "private, no-store");
+  const view = await expectStatus(response, 200);
+  assert.equal(view.properties.length, 1);
+  assert.equal(view.properties[0].track, "meeting");
+  assert.equal(view.properties[0].introduction.status, "held");
+  assert.equal(view.properties[0].introduction.outcome, "knowledge_exchange");
+  assert.equal(view.properties[0].introduction.supportRef, "demo-support-hotel-cove");
+  assert.equal(view.events.length, 5);
+  assert.ok(view.events.every((event) => event.propertyId === propertyId));
+  assert.equal(Object.hasOwn(view, "replay"), false);
+});
+
+test("isolates sessions and properties and refuses unknown roles, routes and methods", async () => {
+  const api = harness();
+  const first = await expectStatus(await api.open(), 201);
+  const second = await expectStatus(await api.open(), 201);
+  assert.notEqual(first.sessionId, second.sessionId);
+  await expectStatus(await api.act(first.sessionId, api.envelope("enrollment.select_track", 0, { track: "meeting" })), 200);
+  const other = await expectStatus(await api.send("/session", { sessionId: second.sessionId }), 200);
+  assert.equal(other.version, 0);
+  assert.equal(other.properties.find(({ id }) => id === propertyId).track, null);
+  await expectStatus(await api.send("/session?propertyId=hotel-dune", { sessionId: first.sessionId, role: propertyId }), 404, "property_not_found");
+  await expectStatus(await api.act(first.sessionId, api.envelope("enrollment.select_track", 1, { track: "meeting" }, serviceId), propertyId), 404, "property_not_found");
+  await expectStatus(await api.act(first.sessionId, api.envelope("introduction.request", 1), propertyId), 403, "forbidden");
+  await expectStatus(await api.send("/session", { sessionId: uuid(89) }), 404, "session_not_found");
+  await expectStatus(await api.send("/session"), 400, "session_required");
+  await expectStatus(await api.send("/session", { sessionId: first.sessionId, role: "unlisted" }), 403, "forbidden");
+  await expectStatus(await api.send("/demo"), 404, "not_found");
+  const methodError = await api.send("/actions");
+  assert.equal(methodError.headers.get("allow"), "POST");
+  await expectStatus(methodError, 405, "method_not_allowed");
+  assert.deepEqual(config.path, ["/collab/api/fujairah/sessions", "/collab/api/fujairah/session", "/collab/api/fujairah/actions"]);
+});
+
+test("concurrent writes preserve each event once and reject a stale competing update", async () => {
+  const api = harness();
+  const { sessionId } = await expectStatus(await api.open(), 201);
+  const action = api.envelope("enrollment.select_track", 0, { track: "meeting" });
+  const conflict = api.envelope("enrollment.select_track", 0, { track: "service" }, serviceId);
+  const results = await Promise.all([
+    api.act(sessionId, action),
+    api.act(sessionId, action),
+    api.act(sessionId, conflict),
+  ]);
+  await expectStatus(results[0], 200);
+  await expectStatus(results[1], 200);
+  await expectStatus(results[2], 409, "version_conflict");
+  const saved = await expectStatus(await api.send("/session", { sessionId }), 200);
+  assert.equal(saved.events.length, 1);
+  await expectStatus(await api.act(sessionId, { ...action, payload: { track: "service" } }), 409, "idempotency_conflict");
+});
+
+test("rejects invalid or oversized JSON and safely disables an older staged runtime", async () => {
+  const api = harness();
+  const { sessionId } = await expectStatus(await api.open(), 201);
+  const options = { sessionId, method: "POST" };
+  await expectStatus(await api.send("/actions", { ...options, body: "{" }), 400, "invalid_json");
+  await expectStatus(await api.send("/actions", { ...options, body: "a".repeat(8193) }), 413, "action_too_large");
+  await expectStatus(await api.send("/actions", { ...options, body: "{}", contentType: "text/plain" }), 415, "invalid_content_type");
+  assert.equal(api.records.get(sessionId).data.version, 0);
+  const older = harness({ domain: null });
+  await expectStatus(await older.open(), 404, "demo_unavailable");
+  assert.equal(older.storeCalls(), 0);
+});
