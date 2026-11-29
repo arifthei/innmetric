@@ -1,8 +1,10 @@
 # Current handoff
 
-## Fujairah API foundation · 2026-11-29
+## Fujairah collaboration preview · 2026-11-29
 
-Session 1 adds a synthetic-only API and isolated, deploy-scoped Netlify Blobs store. The existing collab source pin, UI and legacy function are unchanged. The API stays disabled with the current pin. Session 4 should stack on this website branch, integrate the later domain modules and pin the matching demo commit before preview QA. See [the integration thread](AGENT_EXCHANGE.md#fujairah-api-2026-11-29).
+The website pins `arifthei/innmetric-replit@2d36758353f51521e6268163da997d5c09316a68` from `main` (Replit PR #9). Open `/collab/` for **InnMetric x Fujairah**, or `/collab/?tab=obsolete` for the existing demo. Express and Netlify share the synthetic session clock and settle all due subscriptions when it advances. Hosted Netlify deploys use deploy-scoped Blobs. Ended installments remain assessable under their original terms and eligible receipts can still be recorded after the next cycle is scheduled. Worksheets wait for the selected evidence period and do not count retests of rolled-back repairs. The two partner URLs and legacy backend are unchanged; role selection is not authentication.
+
+Netlify dev uses a separate Fujairah site Blobs store when the function context has no deploy ID. If CLI 27.20.1 serves a blank `/collab/` page, run local dev with `--internal-disable-edge-functions` and use the trailing slash. Mert chose to skip the hosted Deploy Preview. Website PR #4 is merged into `preview`; website PR #5 targets `preview`. Production deployment is separate. See [the integration thread](AGENT_EXCHANGE.md#fujairah-api-2026-11-29).
 
 ## Current collaboration demo · 2026-11-20
 
