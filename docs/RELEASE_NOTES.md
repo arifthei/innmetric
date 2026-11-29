@@ -1,8 +1,8 @@
 # Release notes
 
-## Unreleased · Fujairah API foundation
+## Unreleased · Fujairah collaboration preview
 
-The new synthetic API is ready for integration when the matching demo source is pinned on preview. The current `/collab/` experience is unchanged.
+The Fujairah demo opens by default at `/collab/`. Switch among InnMetric, Department and hotel views to try the two participation tracks. The workspace uses synthetic data and does not move money. Use **Obsolete** to open the previous demo or follow the unchanged partner URLs.
 
 ## 2026-11-20 · Meeting demo
 

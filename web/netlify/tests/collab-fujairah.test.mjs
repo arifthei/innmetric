@@ -38,11 +38,12 @@ function harness({ domain = fujairah } = {}) {
     now: () => time,
   });
 
-  function send(path, { role, sessionId, method = "GET", body, contentType = "application/json" } = {}) {
+  function send(path, { role, sessionId, method = "GET", body, contentType = "application/json", simulate = false } = {}) {
     const headers = new Headers();
     if (role) headers.set("X-Fujairah-Role", role);
     if (sessionId) headers.set("X-Fujairah-Session", sessionId);
     if (body !== undefined) headers.set("Content-Type", contentType);
+    if (simulate) headers.set("X-Fujairah-Simulate", "due");
     return handle(new Request(base + path, { method, headers, body }));
   }
 
@@ -54,8 +55,8 @@ function harness({ domain = fujairah } = {}) {
     return { type, propertyId: property, expectedVersion, idempotencyKey: uuid(++nextKey), payload };
   }
 
-  function act(sessionId, input, role) {
-    return send("/actions", { sessionId, role, method: "POST", body: JSON.stringify(input) });
+  function act(sessionId, input, role, simulate) {
+    return send("/actions", { sessionId, role, simulate, method: "POST", body: JSON.stringify(input) });
   }
 
   return { send, open, envelope, act, records, storeCalls: () => storeCalls };
@@ -103,6 +104,43 @@ test("records Department introduction and a senior-management meeting on the mee
   assert.equal(view.events.length, 5);
   assert.ok(view.events.every((event) => event.propertyId === propertyId));
   assert.equal(Object.hasOwn(view, "replay"), false);
+});
+
+test("the integrated service flow can simulate day 45, cancel and export without exposing pool terms", async () => {
+  const api = harness();
+  let view = await expectStatus(await api.open(), 201);
+  const { sessionId } = view;
+  const apply = async (type, payload = {}, role = "operator", property = serviceId, simulate = false) => {
+    view = await expectStatus(await api.act(sessionId, api.envelope(type, view.version, payload, property), role, simulate), 200);
+  };
+  await apply("enrollment.select_track", { track: "service" });
+  await apply("introduction.request");
+  await apply("introduction.record", {}, "department");
+  await apply("pilot.offer", { arm: "paid", plan: "standard" });
+  const offerRevision = view.version;
+  await apply("pilot.sign", { offerRevision }, serviceId);
+  await apply("subscription.select_option", { option: "free_month" }, serviceId);
+  await expectStatus(await api.act(sessionId, api.envelope("subscription.advance", view.version, {}, serviceId), "operator"), 409, "conversion_not_due");
+  await apply("subscription.advance", {}, "operator", serviceId, true);
+  const pilot = view.properties.find(({ id }) => id === serviceId).extensions.pilot;
+  assert.equal(pilot.subscription.startedAt, pilot.participation.endsAt);
+  assert.equal(pilot.subscription.firstMonth.amountMinor, 0);
+  await apply("subscription.cancel", {}, serviceId);
+  assert.equal(view.properties[0].extensions.pilot.subscription.cancelledAt, pilot.participation.endsAt);
+  await apply("measurement.record", { scenario: "verify_only" });
+  await apply("pool.configure", {
+    basis: "fixed_amount", terms: { fixedAmountMinor: 112_233 }, startsOn: "2027-03-01",
+    endsOn: "2027-05-28", minimumClients: 4, minimumCollectedRevenueMinor: 1_000_000,
+  }, "department", null);
+  const cycleRevision = view.version;
+  await apply("pool.evaluate", { cycleRevision, billableClients: 4, collectedRevenueMinor: 1_000_000, collectedDeltaLinkedMinor: 0, collectedSubscriptionMinor: 1_000_000 }, "operator", null);
+  await apply("pool.record_receipt", { cycleRevision, assessmentRevision: view.version }, "department", null, true);
+  assert.equal(view.programme.pool.cycle.receipt.amountMinor, 112_233);
+  const hotel = await expectStatus(await api.send("/session?export=viewer", { sessionId, role: serviceId }), 200);
+  assert.equal(hotel.properties[0].worksheet.measurement.comparison, "verify_only");
+  const publicExport = await expectStatus(await api.send("/session?export=public", { sessionId, role: "department" }), 200);
+  assert.equal(publicExport.scope, "public");
+  for (const restricted of [hotel, publicExport]) assert.doesNotMatch(JSON.stringify(restricted), /pool|112233|fixed_amount/);
 });
 
 test("isolates sessions and properties and refuses unknown roles, routes and methods", async () => {
