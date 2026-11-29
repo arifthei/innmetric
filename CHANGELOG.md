@@ -10,6 +10,8 @@ The Fujairah demo uses one session clock across Express and Netlify. Advancing i
 
 The pilot card no longer shows a monthly subscription price after cancellation.
 
+Pinned Replit main at `2d36758353f51521e6268163da997d5c09316a68` (PR #9). InnMetric can assess an ended installment under its original terms after the next cycle is scheduled, and the Department can record its eligible simulated receipt. Worksheet preparation and signing wait for the selected post-period evidence; retests of rolled-back repairs no longer qualify.
+
 ## 2026-11-20 · Collaboration demo
 
 Shortened the hotel, tourism and partner pitches. Netlify now builds the hotel case and its API from the same source revision.

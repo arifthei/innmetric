@@ -4,9 +4,9 @@
 
 The Fujairah demo opens by default at `/collab/`. Switch among InnMetric, Department and hotel views to try the two participation tracks. The workspace uses synthetic data and does not move money. Use **Obsolete** to open the previous demo or follow the unchanged partner URLs.
 
-Sign the pilot and record a repair retest before preparing a comparison worksheet. After the pilot ends, a post-only worksheet can be prepared without a retest. Review the sources, periods and revision before signing. Booking results remain read-only after the pilot closes.
+Sign the pilot and retest a currently applied repair before preparing a comparison worksheet. After the pilot ends, a post-only worksheet can be prepared without a retest. The demo clock must reach the selected post-period evidence date before preparation or signing. Review the sources, periods and revision before signing. Booking results remain read-only after the pilot closes.
 
-Advance to day 45 even if the hotel cancelled automatic subscription start. The session clock starts all due, uncancelled subscriptions and also governs meeting records and worksheet sign-offs. Meeting-only hotels can see their next step. The Department can schedule the next synthetic installment without replacing a cycle already underway. InnMetric can still assess the active cycle under its original terms.
+Advance to day 45 even if the hotel cancelled automatic subscription start. The session clock starts all due, uncancelled subscriptions and also governs meeting records and worksheet sign-offs. Meeting-only hotels can see their next step. Scheduling the next synthetic installment preserves previous cycles. InnMetric can assess an ended cycle under its original terms, and the Department can record its receipt if eligible.
 
 After cancellation, the pilot card keeps the pilot fee visible but hides the monthly subscription price.
 
