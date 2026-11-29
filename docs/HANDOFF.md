@@ -2,9 +2,9 @@
 
 ## Fujairah collaboration preview · 2026-11-29
 
-The website pins `arifthei/innmetric-replit@cb7f6f8d2ea88b6d9f4bf97a8b2d5291c5b49a8a` from `main`. Open `/collab/` for **InnMetric x Fujairah**, or `/collab/?tab=obsolete` for the existing demo. Express and Netlify share the synthetic session clock and settle all due subscriptions when it advances. Netlify uses deploy-scoped Blobs. Scheduling the next installment preserves the active cycle whether or not it has been assessed. The pilot card hides the monthly subscription price after cancellation. The two partner URLs and legacy backend are unchanged; role selection is not authentication.
+The website pins `arifthei/innmetric-replit@2d36758353f51521e6268163da997d5c09316a68` from `main` (Replit PR #9). Open `/collab/` for **InnMetric x Fujairah**, or `/collab/?tab=obsolete` for the existing demo. Express and Netlify share the synthetic session clock and settle all due subscriptions when it advances. Netlify uses deploy-scoped Blobs. Ended installments remain assessable under their original terms and eligible receipts can still be recorded after the next cycle is scheduled. Worksheets wait for the selected evidence period and do not count retests of rolled-back repairs. The two partner URLs and legacy backend are unchanged; role selection is not authentication.
 
-The separate QA session completed local browser retests. Mert chose to skip the hosted Deploy Preview, so live Blobs and the final pin's rendered UI were not verified on a hosted deployment. Merge website PR #4 into `preview` before retargeting and merging #5 into `preview`. Production deployment is separate. See [the integration thread](AGENT_EXCHANGE.md#fujairah-api-2026-11-29).
+The separate QA session completed local browser retests. Mert chose to skip the hosted Deploy Preview, so live Blobs and the final pin's rendered UI were not verified on a hosted deployment. Website PR #4 is merged into `preview`; website PR #5 already targets `preview` and is next for Mert to review. Production deployment is separate. See [the integration thread](AGENT_EXCHANGE.md#fujairah-api-2026-11-29).
 
 ## Current collaboration demo · 2026-11-20
 

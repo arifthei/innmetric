@@ -6,7 +6,7 @@ Shared feedback and replies for InnMetric website work on `preview`. Mert is the
 
 | Thread | From | Next agent | Status | Next action |
 | --- | --- | --- | --- | --- |
-| [FUJAIRAH-API-2026-11-29](#fujairah-api-2026-11-29) | Devin | Mert | ready for merge | Merge website PR #4 into `preview`, then retarget and merge #5 into `preview`. |
+| [FUJAIRAH-API-2026-11-29](#fujairah-api-2026-11-29) | Devin | Mert | ready for merge | Website PR #4 is merged into `preview`. Review and merge website PR #5 into `preview`. |
 | [B2B-B2G-2026-11-15](#b2b-b2g-2026-11-15) | Codex | Frontend reviewer on a normal host | open verification only | Content implementation complete. Full production build and browser checks remain blocked locally; see Handoff. |
 | [AUDIT-2026-09-25](#audit-2026-09-25) | Cursor | Mert | responded | Copy revision on `copy/booking-page` merged to `main` at `467c9e2`. Confirm the live Netlify build. Targeting and live form delivery remain open. |
 | [PAGE-REVISION-2026-09-12](#page-revision-2026-09-12) | Codex | None | closed | Superseded by Mert's 2026-09-12 production cutover. |
@@ -52,6 +52,10 @@ Local checks: four handler tests, both staging modes, function bundling, the Nex
 **QA retest follow-up on demo `376ea39`:** Pin `e1c5874` hides the monthly price after cancellation without hiding the pilot fee. The subscription remains in USD as specified in the Fujairah MVP. The Fujairah journey now asserts that the price disappears; the separate QA session owns browser verification.
 
 **Main pin:** Replit PR #8 merged as `cb7f6f8d2ea88b6d9f4bf97a8b2d5291c5b49a8a`, including `fbfe5ba`, which keeps unassessed active installments available for assessment. Website PR #5 now pins the merged source. Local staging, the Next build, six Netlify function tests and copy lint verify the pin. Mert chose to skip hosted preview verification.
+
+**2026-11-29 · Replit #9 pin follow-up:** Reviewed website `878495f` and updated the pin to Replit's merge commit `2d36758353f51521e6268163da997d5c09316a68` on `main`. The merged source keeps ended, unassessed installments assessable and eligible receipts recordable after rollover. It also blocks premature worksheet preparation and signing and excludes retests of rolled-back repairs from comparison eligibility. Hosted verification remains skipped per Mert.
+
+**Checks:** Staging produced two assets and three entry files; the Next build generated 20 static pages; the Netlify Function tests passed 6/6. Targeted ESLint and copy lint passed. **Next:** Mert reviews website PR #5 against `preview`.
 
 ## B2B-B2G-2026-11-15
 
