@@ -121,6 +121,21 @@ for (const [source, output] of [
   cpSync(path.join(sourceDir, source), path.join(runtime, output));
 }
 
+const fujairahSource = path.join(sourceDir, "lib", "fujairah-domain");
+const fujairahTarget = path.join(runtime, "fujairah");
+rmSync(fujairahTarget, { recursive: true, force: true });
+const hasFujairah = existsSync(fujairahSource);
+if (hasFujairah) {
+  mkdirSync(fujairahTarget);
+  cpSync(path.join(fujairahSource, "package.json"), path.join(fujairahTarget, "package.json"));
+  cpSync(path.join(fujairahSource, "src"), path.join(fujairahTarget, "src"), { recursive: true });
+  if (!existsSync(path.join(fujairahTarget, "src", "index.ts"))) fail("Missing Fujairah runtime entry.");
+}
+writeFileSync(
+  path.join(runtime, "fujairah-runtime.mjs"),
+  hasFujairah ? 'export * as fujairah from "./fujairah/src/index.ts";\n' : "export const fujairah = null;\n",
+);
+
 if (tempDir) rmSync(tempDir, { recursive: true, force: true });
 
 const assets = readdirSync(path.join(target, "assets")).length;

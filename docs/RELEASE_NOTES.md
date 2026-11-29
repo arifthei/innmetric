@@ -1,5 +1,9 @@
 # Release notes
 
+## Unreleased · Fujairah API foundation
+
+The new synthetic API is ready for integration when the matching demo source is pinned on preview. The current `/collab/` experience is unchanged.
+
 ## 2026-11-20 · Meeting demo
 
 Start at /collab/ for the hotel and department examples. Each partner has a direct presentation link. Netlify stores simulated actions per session. A first visit to this release opens a fresh demo even if that tab used the older Replit-backed version.
