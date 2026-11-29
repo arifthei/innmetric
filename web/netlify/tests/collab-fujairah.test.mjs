@@ -119,12 +119,33 @@ test("the integrated service flow can simulate day 45, cancel and export without
   await apply("pilot.offer", { arm: "paid", plan: "standard" });
   const offerRevision = view.version;
   await apply("pilot.sign", { offerRevision }, serviceId);
+  const conditions = {
+    checkIn: "2026-12-10", checkOut: "2026-12-12", occupancy: 2, room: "standard",
+    terms: "refundable", taxes: "included", device: "mobile", channel: "direct",
+  };
+  await apply("findings.observe", { conditions, kind: "mobile_booking", result: "problem" });
+  const findingId = `demo-finding-${view.version}`;
+  await apply("findings.repeat", { findingId, conditions, result: "problem" });
+  await apply("findings.propose", { findingId, repair: "restore_mobile_booking_button", rollback: "restore_previous_setting" });
+  const scope = { findingId, scopeVersion: view.version };
+  await apply("findings.approve", scope, serviceId);
+  await apply("findings.apply", scope);
+  await apply("findings.retest", { ...scope, conditions, result: "clear" });
+  await apply("meeting.schedule", { scheduledAt: "2026-12-08T09:00:00.000Z" });
   await apply("subscription.select_option", { option: "free_month" }, serviceId);
   await expectStatus(await api.act(sessionId, api.envelope("subscription.advance", view.version, {}, serviceId), "operator"), 409, "conversion_not_due");
   await apply("subscription.advance", {}, "operator", serviceId, true);
   const pilot = view.properties.find(({ id }) => id === serviceId).extensions.pilot;
   assert.equal(pilot.subscription.startedAt, pilot.participation.endsAt);
   assert.equal(pilot.subscription.firstMonth.amountMinor, 0);
+  const meeting = api.envelope("meeting.record", view.version, {
+    participantRoles: ["general_manager"],
+    topics: ["collaboration"],
+    learnings: ["process_exchange"],
+    followUp: "share_summary",
+    outcome: "knowledge_exchange",
+  }, serviceId);
+  await expectStatus(await api.act(sessionId, meeting, "operator", true), 409, "meeting_not_due");
   await apply("subscription.cancel", {}, serviceId);
   assert.equal(view.properties[0].extensions.pilot.subscription.cancelledAt, pilot.participation.endsAt);
   await apply("measurement.record", { scenario: "verify_only" });
