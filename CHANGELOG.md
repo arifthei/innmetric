@@ -6,6 +6,8 @@ Pinned the integrated Fujairah demo. The main `/collab/` tab uses the isolated s
 
 Repair approval and worksheet decisions now show their review inputs. Booking history stays available after conversion, and changing a future pool cycle's basis preserves its dates.
 
+The Fujairah demo uses one session clock across Express and Netlify. Meeting follow-up, pilot consent copy and editable synthetic pool terms are available in their scoped views.
+
 ## 2026-11-20 · Collaboration demo
 
 Shortened the hotel, tourism and partner pitches. Netlify now builds the hotel case and its API from the same source revision.

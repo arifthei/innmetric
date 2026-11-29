@@ -45,6 +45,8 @@ Local checks: four handler tests, both staging modes, function bundling, the Nex
 
 **QA follow-up:** Pin `247fabbd715c964b84b135f9ccaab31184e2d485` adds post-only verification when the pilot ends without a repair retest and keeps recently used local Express sessions at capacity.
 
+**Browser QA follow-up:** Pin `d277914f841120c4b2a24addbe30a8cb332afbbe` adds a shared session clock, meeting follow-up, early meeting controls, pilot consent copy and editable Department-only pool terms. New browser verification remains with the separate QA session. GitHub lists no hosted Netlify preview; the existing site's deploy settings were not changed.
+
 ## B2B-B2G-2026-11-15
 
 **From:** Codex. **Authority:** Mert's request to add the approved B2B/B2G one-page content verbatim, preserve design and existing context, then commit and push. **Baseline:** `f08dd3653e30733cfc4b959c0484c0b2fdd3f644`, verified on GitHub main and preview before editing. Work uses an isolated checkout; the earlier `copy/booking-page` checkout's local changes were preserved.

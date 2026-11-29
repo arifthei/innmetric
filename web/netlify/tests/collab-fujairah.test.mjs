@@ -14,6 +14,7 @@ function uuid(number) {
 
 function harness({ domain = fujairah } = {}) {
   const records = new Map();
+  let wallTime = time;
   let nextId = 0;
   let nextKey = 99;
   let storeCalls = 0;
@@ -35,7 +36,7 @@ function harness({ domain = fujairah } = {}) {
     domain,
     getStore: () => { storeCalls += 1; return store; },
     newId: () => uuid(++nextId),
-    now: () => time,
+    now: () => wallTime,
   });
 
   function send(path, { role, sessionId, method = "GET", body, contentType = "application/json", simulate = false } = {}) {
@@ -59,7 +60,7 @@ function harness({ domain = fujairah } = {}) {
     return send("/actions", { sessionId, role, simulate, method: "POST", body: JSON.stringify(input) });
   }
 
-  return { send, open, envelope, act, records, storeCalls: () => storeCalls };
+  return { send, open, envelope, act, records, storeCalls: () => storeCalls, setWallTime: (at) => { wallTime = at; } };
 }
 
 async function expectStatus(response, status, code) {
@@ -134,9 +135,10 @@ test("the integrated service flow can simulate day 45, cancel and export without
   await apply("meeting.schedule", { scheduledAt: "2026-12-08T09:00:00.000Z" });
   await apply("subscription.select_option", { option: "free_month" }, serviceId);
   await expectStatus(await api.act(sessionId, api.envelope("subscription.advance", view.version, {}, serviceId), "operator"), 409, "conversion_not_due");
-  await apply("subscription.advance", {}, "operator", serviceId, true);
+  await apply("clock.day_45");
   const pilot = view.properties.find(({ id }) => id === serviceId).extensions.pilot;
   assert.equal(pilot.subscription.startedAt, pilot.participation.endsAt);
+  assert.equal(view.now, pilot.participation.endsAt);
   assert.equal(pilot.subscription.firstMonth.amountMinor, 0);
   const meeting = api.envelope("meeting.record", view.version, {
     participantRoles: ["general_manager"],
@@ -145,7 +147,9 @@ test("the integrated service flow can simulate day 45, cancel and export without
     followUp: "share_summary",
     outcome: "knowledge_exchange",
   }, serviceId);
-  await expectStatus(await api.act(sessionId, meeting, "operator", true), 409, "meeting_not_due");
+  await expectStatus(await api.act(sessionId, meeting, "operator", true), 200);
+  view = await expectStatus(await api.send("/session", { sessionId }), 200);
+  assert.equal(view.properties.find(({ id }) => id === serviceId).introduction.heldAt, view.now);
   await apply("subscription.cancel", {}, serviceId);
   assert.equal(view.properties[0].extensions.pilot.subscription.cancelledAt, pilot.participation.endsAt);
   await apply("measurement.record", { scenario: "verify_only" });
@@ -156,12 +160,52 @@ test("the integrated service flow can simulate day 45, cancel and export without
   const cycleRevision = view.version;
   await apply("pool.evaluate", { cycleRevision, billableClients: 4, collectedRevenueMinor: 1_000_000, collectedDeltaLinkedMinor: 0, collectedSubscriptionMinor: 1_000_000 }, "operator", null);
   await apply("pool.record_receipt", { cycleRevision, assessmentRevision: view.version }, "department", null, true);
+  assert.equal(view.now, "2027-05-28T00:00:00.000Z");
   assert.equal(view.programme.pool.cycle.receipt.amountMinor, 112_233);
   const hotel = await expectStatus(await api.send("/session?export=viewer", { sessionId, role: serviceId }), 200);
   assert.equal(hotel.properties[0].worksheet.measurement.comparison, "verify_only");
   const publicExport = await expectStatus(await api.send("/session?export=public", { sessionId, role: "department" }), 200);
   assert.equal(publicExport.scope, "public");
   for (const restricted of [hotel, publicExport]) assert.doesNotMatch(JSON.stringify(restricted), /pool|112233|fixed_amount/);
+});
+
+test("a cancelled pilot can advance the shared clock but not past a later meeting; post-only review uses the advanced clock", async () => {
+  const api = harness();
+  let view = await expectStatus(await api.open(), 201);
+  const { sessionId } = view;
+  const apply = async (type, payload = {}, role = "operator") => {
+    view = await expectStatus(await api.act(sessionId, api.envelope(type, view.version, payload, serviceId), role), 200);
+  };
+  await apply("enrollment.select_track", { track: "service" });
+  await apply("introduction.request");
+  await apply("introduction.record", {}, "department");
+  await apply("pilot.offer", { arm: "paid", plan: "standard" });
+  await apply("pilot.sign", { offerRevision: view.version }, serviceId);
+  await apply("subscription.cancel", {}, serviceId);
+  await expectStatus(await api.act(sessionId, api.envelope("measurement.record", view.version, { scenario: "verify_only" }, serviceId)), 409, "retest_required");
+  await apply("meeting.schedule", { scheduledAt: "2027-03-01T00:00:00.000Z" });
+  await apply("clock.day_45");
+  const pilot = view.properties.find(({ id }) => id === serviceId).extensions.pilot;
+  assert.equal(pilot.subscription.status, "cancelled");
+  assert.equal(pilot.subscription.conversion, null);
+  assert.equal(view.now, pilot.participation.endsAt);
+  const meeting = api.envelope("meeting.record", view.version, {
+    participantRoles: ["general_manager"], topics: ["collaboration"], learnings: [],
+    followUp: "none", outcome: "knowledge_exchange",
+  }, serviceId);
+  await expectStatus(await api.act(sessionId, meeting), 409, "meeting_not_due");
+  await apply("measurement.record", { scenario: "verify_only" });
+  const worksheetRevision = view.version;
+  for (const role of ["operator", serviceId, "department"]) {
+    await apply("worksheet.sign", { worksheetRevision }, role);
+  }
+  const worksheet = view.properties.find(({ id }) => id === serviceId).extensions.measurement;
+  assert.equal(worksheet.status, "reconciled");
+  for (const decision of Object.values(worksheet.decisions)) assert.equal(decision.at, pilot.participation.endsAt);
+  assert.equal((await expectStatus(await api.open(), 201)).now, time);
+  api.setWallTime("2026-11-29T09:02:00.000Z");
+  const refresh = await expectStatus(await api.send("/session", { sessionId }), 200);
+  assert.equal(Date.parse(refresh.now) - Date.parse(pilot.participation.endsAt), 120_000);
 });
 
 test("isolates sessions and properties and refuses unknown roles, routes and methods", async () => {
