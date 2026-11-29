@@ -2,7 +2,7 @@
 
 ## Fujairah collaboration preview · 2026-11-29
 
-The QA remediation pins `arifthei/innmetric-replit@376ea39cb97ff94c8debbc0e5c1e15de27f9b61d`. Open `/collab/` for **InnMetric x Fujairah**, or `/collab/?tab=obsolete` for the existing demo. Express and Netlify share the synthetic session clock and settle all due subscriptions when it advances. Netlify uses deploy-scoped Blobs. Scheduling the next installment preserves the assessed active cycle. The two partner URLs and legacy backend are unchanged; role selection is not authentication.
+The QA remediation pins `arifthei/innmetric-replit@e1c58747a9f1f74add4afdbbae9fc0e6b6c7cf42`. Open `/collab/` for **InnMetric x Fujairah**, or `/collab/?tab=obsolete` for the existing demo. Express and Netlify share the synthetic session clock and settle all due subscriptions when it advances. Netlify uses deploy-scoped Blobs. Scheduling the next installment preserves the assessed active cycle. The pilot card hides the monthly subscription price after cancellation. The two partner URLs and legacy backend are unchanged; role selection is not authentication.
 
 Local checks cover the pinned Vite and Next builds, six function tests, the function bundle, copy lint and forms. Next: on an authorized Netlify Deploy Preview, verify live Blobs, direct loads, refresh, both tracks, role isolation and the old and partner views at desktop and phone widths. The separate QA session owns browser verification; this update has not been verified in a browser or deployed to production. See [the integration thread](AGENT_EXCHANGE.md#fujairah-api-2026-11-29).
 

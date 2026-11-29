@@ -48,6 +48,8 @@ Local checks: four handler tests, both staging modes, function bundling, the Nex
 
 **Devin Review follow-up on website `b4039d8` and demo `d277914`:** Demo `0c522b7` settles all due subscriptions on the shared clock; `376ea39` preserves an assessed active installment and its receipt when the Department schedules the next cycle. The new pin includes both fixes. Domain and function tests cover the two paths. The separate QA session owns rendered verification.
 
+**QA retest follow-up on demo `376ea39`:** Pin `e1c5874` hides the monthly price after cancellation without hiding the pilot fee. The subscription remains in USD as specified in the Fujairah MVP. The Fujairah journey now asserts that the price disappears; the separate QA session owns browser verification.
+
 ## B2B-B2G-2026-11-15
 
 **From:** Codex. **Authority:** Mert's request to add the approved B2B/B2G one-page content verbatim, preserve design and existing context, then commit and push. **Baseline:** `f08dd3653e30733cfc4b959c0484c0b2fdd3f644`, verified on GitHub main and preview before editing. Work uses an isolated checkout; the earlier `copy/booking-page` checkout's local changes were preserved.
