@@ -2,7 +2,7 @@
 
 ## Fujairah collaboration preview · 2026-11-29
 
-The QA remediation pins `arifthei/innmetric-replit@329755bbc10597ee8b0aae923ba74aaee8b3a430`. Open `/collab/` for **InnMetric x Fujairah**, or `/collab/?tab=obsolete` for the existing demo. Express and Netlify use the same synthetic API handler, with deploy-scoped Blobs on Netlify. Only simulated conversion and pool receipts use a future action time. The two partner URLs and the legacy backend are unchanged; role selection is not authentication.
+The QA remediation pins `arifthei/innmetric-replit@247fabbd715c964b84b135f9ccaab31184e2d485`. Open `/collab/` for **InnMetric x Fujairah**, or `/collab/?tab=obsolete` for the existing demo. Express and Netlify use the same synthetic API handler, with deploy-scoped Blobs on Netlify. Only simulated conversion and pool receipts use a future action time. The two partner URLs and the legacy backend are unchanged; role selection is not authentication.
 
 Local checks covered the pinned Vite build, Next build, five function tests, the function bundle, copy lint and forms. Next: on an authorized Netlify Deploy Preview, verify live Blobs, direct loads, refresh, both tracks, role isolation and the old and partner views at desktop and phone widths. No browser QA or production deploy has been performed. See [the integration thread](AGENT_EXCHANGE.md#fujairah-api-2026-11-29).
 

@@ -4,7 +4,7 @@
 
 The Fujairah demo opens by default at `/collab/`. Switch among InnMetric, Department and hotel views to try the two participation tracks. The workspace uses synthetic data and does not move money. Use **Obsolete** to open the previous demo or follow the unchanged partner URLs.
 
-Sign the pilot and record a repair retest before preparing the first worksheet. Review the sources, periods and revision before signing. Booking results remain read-only after the pilot closes.
+Sign the pilot and record a repair retest before preparing a comparison worksheet. After the pilot ends, a post-only worksheet can be prepared without a retest. Review the sources, periods and revision before signing. Booking results remain read-only after the pilot closes.
 
 ## 2026-11-20 · Meeting demo
 
