@@ -4,6 +4,8 @@
 
 Pinned the integrated Fujairah demo. The main `/collab/` tab uses the isolated synthetic session API for Department introductions, pilot closeout, measurement and scoped exports. The **Obsolete** tab keeps the existing demo and its backend accessible; partner URLs are unchanged.
 
+Repair approval and worksheet decisions now show their review inputs. Booking history stays available after conversion, and changing a future pool cycle's basis preserves its dates.
+
 ## 2026-11-20 · Collaboration demo
 
 Shortened the hotel, tourism and partner pitches. Netlify now builds the hotel case and its API from the same source revision.
