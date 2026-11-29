@@ -8,6 +8,8 @@ Sign the pilot and record a repair retest before preparing a comparison workshee
 
 Advance to day 45 even if the hotel cancelled automatic subscription start. The session clock starts all due, uncancelled subscriptions and also governs meeting records and worksheet sign-offs. Meeting-only hotels can see their next step. The Department can schedule the next synthetic installment without losing an active installment's assessment or its receipt option.
 
+After cancellation, the pilot card keeps the pilot fee visible but hides the monthly subscription price.
+
 ## 2026-11-20 · Meeting demo
 
 Start at /collab/ for the hotel and department examples. Each partner has a direct presentation link. Netlify stores simulated actions per session. A first visit to this release opens a fresh demo even if that tab used the older Replit-backed version.

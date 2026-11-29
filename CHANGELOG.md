@@ -8,6 +8,8 @@ Repair approval and worksheet decisions now show their review inputs. Booking hi
 
 The Fujairah demo uses one session clock across Express and Netlify. Advancing it starts every due, uncancelled subscription. Meeting follow-up, pilot consent copy and editable synthetic pool terms are available in their scoped views. An active assessed installment is retained when the next cycle is scheduled.
 
+The pilot card no longer shows a monthly subscription price after cancellation.
+
 ## 2026-11-20 · Collaboration demo
 
 Shortened the hotel, tourism and partner pitches. Netlify now builds the hotel case and its API from the same source revision.
