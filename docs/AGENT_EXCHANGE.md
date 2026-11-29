@@ -56,6 +56,8 @@ Local checks: four handler tests, both staging modes, function bundling, the Nex
 
 **Checks:** Staging produced two assets and three entry files; the Next build generated 20 static pages; the Netlify Function tests passed 6/6. Targeted ESLint and copy lint passed. **Next:** Mert reviews website PR #5 against `preview`.
 
+**2026-11-29 · Local Netlify follow-up:** Reviewed website `ea97da5`. Local Functions lack a deploy ID, so Fujairah now uses its own site Blobs store in local dev; hosted Functions still use their deploy store. The Replit pin is unchanged. Staging, the Next build, seven Function tests, targeted ESLint and copy lint passed. Local Chromium received 201 from **Start demo** and restored the session after reload. CLI 27.20.1 returned gzip-labelled plain HTML only with the Edge emulator enabled on the affected routes; local verification used `--internal-disable-edge-functions`. No hosted verification ran.
+
 ## B2B-B2G-2026-11-15
 
 **From:** Codex. **Authority:** Mert's request to add the approved B2B/B2G one-page content verbatim, preserve design and existing context, then commit and push. **Baseline:** `f08dd3653e30733cfc4b959c0484c0b2fdd3f644`, verified on GitHub main and preview before editing. Work uses an isolated checkout; the earlier `copy/booking-page` checkout's local changes were preserved.
