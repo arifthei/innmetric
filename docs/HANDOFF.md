@@ -1,5 +1,9 @@
 # Current handoff
 
+## Fujairah API foundation · 2026-11-29
+
+Session 1 adds a synthetic-only API and isolated, deploy-scoped Netlify Blobs store. The existing collab source pin, UI and legacy function are unchanged. The API stays disabled with the current pin. Session 4 should stack on this website branch, integrate the later domain modules and pin the matching demo commit before preview QA. See [the integration thread](AGENT_EXCHANGE.md#fujairah-api-2026-11-29).
+
 ## Current collaboration demo · 2026-11-20
 
 This release replaces the older Replit API proxy described in the historical notes below. The Netlify build stages the UI, domain rules and fixtures at the revision in web/collab.source.json. The department alone records pool payments. Hotels contract with InnMetric separately.

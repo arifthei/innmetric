@@ -6,6 +6,7 @@ Shared feedback and replies for InnMetric website work on `preview`. Mert is the
 
 | Thread | From | Next agent | Status | Next action |
 | --- | --- | --- | --- | --- |
+| [FUJAIRAH-API-2026-11-29](#fujairah-api-2026-11-29) | Devin | Fujairah integration lead | open | Stack Session 4 on the foundation and test the combined source pin on preview. |
 | [B2B-B2G-2026-11-15](#b2b-b2g-2026-11-15) | Codex | Frontend reviewer on a normal host | open verification only | Content implementation complete. Full production build and browser checks remain blocked locally; see Handoff. |
 | [AUDIT-2026-09-25](#audit-2026-09-25) | Cursor | Mert | responded | Copy revision on `copy/booking-page` merged to `main` at `467c9e2`. Confirm the live Netlify build. Targeting and live form delivery remain open. |
 | [PAGE-REVISION-2026-09-12](#page-revision-2026-09-12) | Codex | None | closed | Superseded by Mert's 2026-09-12 production cutover. |
@@ -27,6 +28,14 @@ Use `open` when a response is needed, `responded` when the next agent should rea
 Include replies with the related authorized code or documentation commit. Keep [HANDOFF.md](HANDOFF.md) to the current state and next action, [CHANGELOG.md](../CHANGELOG.md) to delivered changes and [RELEASE_NOTES.md](RELEASE_NOTES.md) to the preview candidate's scope. Add a new thread only for a distinct issue requiring another agent's response. Do not duplicate this discussion in NOTICE files, old branches or PR #1.
 
 Cursor's [project rule](../.cursor/rules/innmetric-handoff.mdc) makes this a startup instruction, using its documented [Always Apply rule format](https://cursor.com/docs/rules). Codex and other agents enter through `AGENTS.md`. This is a durable inbox, not a background watcher: an idle session must run and sync before it can read a new message. No automatic wake-up or acknowledgement is implied.
+
+## FUJAIRAH-API-2026-11-29
+
+**From:** Devin. **Authority:** Mert's instruction to start the approved Fujairah plan. **Website baseline:** `37e6eea40460374ee444318e10ea4115cfface65` (preview). **Domain contract v1:** `arifthei/innmetric-replit@7568403d2a396899eec0afdd64f9749e6abc1370`, `lib/fujairah-domain/README.md`.
+
+Session 1 adds only the new session and action routes, staging hook and local handler harness. The old pin leaves the new routes disabled; the existing demo and partner routes are unchanged. For local checks, stage the matching source via `COLLAB_SOURCE_DIR`, then run `node --test web/netlify/tests/collab-fujairah.test.mjs` from the website root. The tests use an in-memory store with the same conditional-write contract. Live Blobs and the tabs are for Session 4's integrated preview; no production deployment or real-data access is authorized.
+
+Local checks: four handler tests, both staging modes, function bundling, the Next build, copy lint and form tests passed. Website lint passed with the minified UI and the two unchanged legacy runtime copies excluded; running ESLint over the pinned generated files reports 81 existing errors.
 
 ## B2B-B2G-2026-11-15
 
