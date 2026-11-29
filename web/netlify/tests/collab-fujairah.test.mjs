@@ -1,7 +1,8 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { setEnvironmentContext } from "@netlify/blobs";
 import { fujairah } from "../collab-runtime/fujairah-runtime.mjs";
-import { config, createFujairahHandler } from "../functions/collab-fujairah.mjs";
+import handler, { config, createFujairahHandler } from "../functions/collab-fujairah.mjs";
 
 const base = "https://demo.example/collab/api/fujairah";
 const time = "2026-11-29T09:00:00.000Z";
@@ -69,6 +70,34 @@ async function expectStatus(response, status, code) {
   if (code) assert.equal(body.code, code);
   return body;
 }
+
+test("the Netlify entrypoint opens sessions in separate deploy and local stores", async (t) => {
+  const saved = process.env.NETLIFY_BLOBS_CONTEXT;
+  t.after(() => {
+    if (saved === undefined) delete process.env.NETLIFY_BLOBS_CONTEXT;
+    else process.env.NETLIFY_BLOBS_CONTEXT = saved;
+  });
+  const context = {
+    siteID: "example-site",
+    token: "synthetic-test-token",
+    edgeURL: "https://blobs.example",
+    uncachedEdgeURL: "https://blobs.example",
+    primaryRegion: "us-east-1",
+  };
+  const writes = [];
+  t.mock.method(globalThis, "fetch", async (url, options) => {
+    writes.push({ path: decodeURIComponent(new URL(url).pathname), condition: new Headers(options.headers).get("if-none-match") });
+    return new Response(null, { status: 200 });
+  });
+
+  const open = () => new Request(base + "/sessions", { method: "POST" });
+  setEnvironmentContext(context);
+  await expectStatus(await handler(open(), { deploy: { id: "" } }), 201);
+  await expectStatus(await handler(open(), { deploy: { id: "exampleDeploy" } }), 201);
+  assert.deepEqual(writes.map(({ condition }) => condition), ["*", "*"]);
+  assert.match(writes[0].path, /\/site:collab-fujairah-v1\//);
+  assert.match(writes[1].path, /\/deploy:exampleDeploy:collab-fujairah-v1\//);
+});
 
 test("records Department introduction and a senior-management meeting on the meeting track", async () => {
   assert.ok(fujairah, "Stage a matching demo checkout with the Fujairah package first.");

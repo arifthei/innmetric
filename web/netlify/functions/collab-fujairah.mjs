@@ -1,4 +1,4 @@
-import { getDeployStore } from "@netlify/blobs";
+import { getDeployStore, getStore } from "@netlify/blobs";
 import { fujairah } from "../collab-runtime/fujairah-runtime.mjs";
 
 const base = "/collab/api/fujairah";
@@ -14,7 +14,11 @@ export function createFujairahHandler({ domain, ...options }) {
   );
 }
 
-export default createFujairahHandler({
-  domain: fujairah,
-  getStore: () => getDeployStore({ name: "collab-fujairah-v1", consistency: "strong" }),
-});
+export default function handler(request, context) {
+  const deployID = context?.deploy?.id;
+  const options = { name: "collab-fujairah-v1", consistency: "strong" };
+  return createFujairahHandler({
+    domain: fujairah,
+    getStore: () => deployID ? getDeployStore({ ...options, deployID }) : getStore(options),
+  })(request);
+}
