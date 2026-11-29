@@ -6,7 +6,7 @@ Pinned the integrated Fujairah demo. The main `/collab/` tab uses the isolated s
 
 Repair approval and worksheet decisions now show their review inputs. Booking history stays available after conversion, and changing a future pool cycle's basis preserves its dates.
 
-The Fujairah demo uses one session clock across Express and Netlify. Advancing it starts every due, uncancelled subscription. Meeting follow-up, pilot consent copy and editable synthetic pool terms are available in their scoped views. An active assessed installment is retained when the next cycle is scheduled.
+The Fujairah demo uses one session clock across Express and Netlify. Advancing it starts every due, uncancelled subscription. Meeting follow-up, pilot consent copy and editable synthetic pool terms are available in their scoped views. An active installment is retained when the next cycle is scheduled, whether or not it has been assessed.
 
 The pilot card no longer shows a monthly subscription price after cancellation.
 
