@@ -6,7 +6,7 @@ The Fujairah demo opens by default at `/collab/`. Switch among InnMetric, Depart
 
 Sign the pilot and record a repair retest before preparing a comparison worksheet. After the pilot ends, a post-only worksheet can be prepared without a retest. Review the sources, periods and revision before signing. Booking results remain read-only after the pilot closes.
 
-Advance to day 45 even if the hotel cancelled automatic subscription start. Meeting records and worksheet sign-offs use the same demo time. Meeting-only hotels can see their next step, and the Department can edit synthetic installment dates, rates and thresholds.
+Advance to day 45 even if the hotel cancelled automatic subscription start. The session clock starts all due, uncancelled subscriptions and also governs meeting records and worksheet sign-offs. Meeting-only hotels can see their next step. The Department can schedule the next synthetic installment without losing an active installment's assessment or its receipt option.
 
 ## 2026-11-20 · Meeting demo
 

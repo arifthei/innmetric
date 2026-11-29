@@ -46,6 +46,8 @@ Local checks: four handler tests, both staging modes, function bundling, the Nex
 
 **Browser QA follow-up:** Pin `d277914f841120c4b2a24addbe30a8cb332afbbe` adds a shared session clock, meeting follow-up, early meeting controls, pilot consent copy and editable Department-only pool terms. New browser verification remains with the separate QA session. GitHub lists no hosted Netlify preview; the existing site's deploy settings were not changed.
 
+**Devin Review follow-up on website `b4039d8` and demo `d277914`:** Demo `0c522b7` settles all due subscriptions on the shared clock; `376ea39` preserves an assessed active installment and its receipt when the Department schedules the next cycle. The new pin includes both fixes. Domain and function tests cover the two paths. The separate QA session owns rendered verification.
+
 ## B2B-B2G-2026-11-15
 
 **From:** Codex. **Authority:** Mert's request to add the approved B2B/B2G one-page content verbatim, preserve design and existing context, then commit and push. **Baseline:** `f08dd3653e30733cfc4b959c0484c0b2fdd3f644`, verified on GitHub main and preview before editing. Work uses an isolated checkout; the earlier `copy/booking-page` checkout's local changes were preserved.

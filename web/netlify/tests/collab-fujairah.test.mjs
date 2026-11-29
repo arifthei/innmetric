@@ -159,9 +159,17 @@ test("the integrated service flow can simulate day 45, cancel and export without
   }, "department", null);
   const cycleRevision = view.version;
   await apply("pool.evaluate", { cycleRevision, billableClients: 4, collectedRevenueMinor: 1_000_000, collectedDeltaLinkedMinor: 0, collectedSubscriptionMinor: 1_000_000 }, "operator", null);
-  await apply("pool.record_receipt", { cycleRevision, assessmentRevision: view.version }, "department", null, true);
+  const assessmentRevision = view.version;
+  api.setWallTime("2027-02-20T09:00:00.000Z");
+  await apply("pool.configure", {
+    basis: "fixed_amount", terms: { fixedAmountMinor: 100_000 }, startsOn: "2027-07-01",
+    endsOn: "2027-12-01", minimumClients: 4, minimumCollectedRevenueMinor: 1_000_000,
+  }, "department", null);
+  assert.equal(view.programme.pool.activeCycle.assessment.revision, assessmentRevision);
+  await apply("pool.record_receipt", { cycleRevision, assessmentRevision }, "department", null, true);
   assert.equal(view.now, "2027-05-28T00:00:00.000Z");
-  assert.equal(view.programme.pool.cycle.receipt.amountMinor, 112_233);
+  assert.equal(view.programme.pool.activeCycle.receipt.amountMinor, 112_233);
+  assert.equal(view.programme.pool.cycle.receipt, null);
   const hotel = await expectStatus(await api.send("/session?export=viewer", { sessionId, role: serviceId }), 200);
   assert.equal(hotel.properties[0].worksheet.measurement.comparison, "verify_only");
   const publicExport = await expectStatus(await api.send("/session?export=public", { sessionId, role: "department" }), 200);
