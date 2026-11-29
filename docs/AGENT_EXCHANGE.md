@@ -43,6 +43,8 @@ Local checks: four handler tests, both staging modes, function bundling, the Nex
 
 **QA remediation:** Reviewed website `097e997` and demo `fc42650`. The new pin `329755bbc10597ee8b0aae923ba74aaee8b3a430` mounts the shared API in Express and keeps simulated time out of meeting records. It also adds repair approval and worksheet evidence, keeps booking history after conversion and preserves pool cycle dates when changing basis. The separate QA session owns browser and live preview verification; public and hotel exports still omit pool terms.
 
+**QA follow-up:** Pin `247fabbd715c964b84b135f9ccaab31184e2d485` adds post-only verification when the pilot ends without a repair retest and keeps recently used local Express sessions at capacity.
+
 ## B2B-B2G-2026-11-15
 
 **From:** Codex. **Authority:** Mert's request to add the approved B2B/B2G one-page content verbatim, preserve design and existing context, then commit and push. **Baseline:** `f08dd3653e30733cfc4b959c0484c0b2fdd3f644`, verified on GitHub main and preview before editing. Work uses an isolated checkout; the earlier `copy/booking-page` checkout's local changes were preserved.
