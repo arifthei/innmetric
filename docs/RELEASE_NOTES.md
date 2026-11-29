@@ -6,6 +6,8 @@ The Fujairah demo opens by default at `/collab/`. Switch among InnMetric, Depart
 
 Sign the pilot and record a repair retest before preparing a comparison worksheet. After the pilot ends, a post-only worksheet can be prepared without a retest. Review the sources, periods and revision before signing. Booking results remain read-only after the pilot closes.
 
+Advance to day 45 even if the hotel cancelled automatic subscription start. Meeting records and worksheet sign-offs use the same demo time. Meeting-only hotels can see their next step, and the Department can edit synthetic installment dates, rates and thresholds.
+
 ## 2026-11-20 · Meeting demo
 
 Start at /collab/ for the hotel and department examples. Each partner has a direct presentation link. Netlify stores simulated actions per session. A first visit to this release opens a fresh demo even if that tab used the older Replit-backed version.
