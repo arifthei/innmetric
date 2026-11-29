@@ -1,8 +1,8 @@
 # Changelog
 
-## Unreleased · Fujairah API foundation
+## Unreleased · Fujairah collaboration preview
 
-Added an isolated synthetic session API and a matching-source staging hook for the future Fujairah tab. The current source pin keeps the API disabled. No change to the existing demo or its backend.
+Pinned the integrated Fujairah demo. The main `/collab/` tab uses the isolated synthetic session API for Department introductions, pilot closeout, measurement and scoped exports. The **Obsolete** tab keeps the existing demo and its backend accessible; partner URLs are unchanged.
 
 ## 2026-11-20 · Collaboration demo
 

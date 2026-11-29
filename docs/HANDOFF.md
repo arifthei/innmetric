@@ -1,8 +1,10 @@
 # Current handoff
 
-## Fujairah API foundation · 2026-11-29
+## Fujairah collaboration preview · 2026-11-29
 
-Session 1 adds a synthetic-only API and isolated, deploy-scoped Netlify Blobs store. The existing collab source pin, UI and legacy function are unchanged. The API stays disabled with the current pin. Session 4 should stack on this website branch, integrate the later domain modules and pin the matching demo commit before preview QA. See [the integration thread](AGENT_EXCHANGE.md#fujairah-api-2026-11-29).
+Session 4 pins `arifthei/innmetric-replit@fc426503a687d36f587b8f385df4d6bf6ea843ad`. Open `/collab/` for **InnMetric x Fujairah**, or `/collab/?tab=obsolete` for the existing demo. The two partner URLs and the legacy backend are unchanged. The Fujairah tab uses its separate synthetic session API and deploy-scoped Blobs store; role selection is not authentication.
+
+Local checks covered the pinned Vite build, Next build, five function tests, the function bundle, copy lint and forms. Next: on an authorized Netlify Deploy Preview, verify live Blobs, direct loads, refresh, both tracks, role isolation and the old and partner views at desktop and phone widths. No browser QA or production deploy has been performed. See [the integration thread](AGENT_EXCHANGE.md#fujairah-api-2026-11-29).
 
 ## Current collaboration demo · 2026-11-20
 

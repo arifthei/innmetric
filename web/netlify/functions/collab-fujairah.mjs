@@ -51,6 +51,28 @@ async function readAction(request, FujairahError) {
   }
 }
 
+function actionTime(runtime, state, actor, action, requested, now) {
+  const previousClose = state.events.findLast((event) =>
+    event.propertyId === action.propertyId && event.action === "subscription.advance",
+  )?.at;
+  let at = previousClose && previousClose > now ? previousClose : now;
+  if (requested !== "due" || actor.role === "hotel") return at;
+  if (action.type === "subscription.advance" && action.propertyId) {
+    const view = runtime.project(state, actor, action.propertyId);
+    const endsAt = view.properties[0].extensions.pilot?.participation?.endsAt;
+    if (endsAt && endsAt > at) at = endsAt;
+  }
+  if (action.type === "pool.record_receipt" && action.propertyId === null && actor.role === "department") {
+    const pool = runtime.project(state, actor).programme.pool;
+    const cycle = [pool?.cycle, ...(pool?.completedCycles ?? [])].find(
+      (item) => item?.revision === action.payload?.cycleRevision,
+    );
+    const endsAt = cycle && `${cycle.endsOn}T00:00:00.000Z`;
+    if (endsAt && endsAt > at) at = endsAt;
+  }
+  return at;
+}
+
 export function createFujairahHandler({
   domain,
   getStore,
@@ -110,9 +132,19 @@ export function createFujairahHandler({
         if (saved.data.contractVersion !== contractVersion || saved.data.dataMode !== "synthetic") {
           return failure(409, "session_incompatible", "This demo has changed. Open a new session.");
         }
-        if (!action) return response(runtime.project(saved.data, actor, propertyId));
+        if (!action) {
+          const view = runtime.project(saved.data, actor, propertyId);
+          const audience = url.searchParams.get("export");
+          if (!audience) return response(view);
+          if (!["viewer", "public"].includes(audience) || !domain.exportFujairah) {
+            return failure(400, "export_unavailable", "Choose an available demo export.");
+          }
+          return response(domain.exportFujairah(view, { audience, propertyId }));
+        }
 
-        const next = runtime.applyAction(saved.data, actor, action, at);
+        const next = runtime.applyAction(saved.data, actor, action, actionTime(
+          runtime, saved.data, actor, action, request.headers.get("X-Fujairah-Simulate"), at,
+        ));
         if (next === saved.data || (await store.setJSON(sessionId, next, { onlyIfMatch: saved.etag })).modified) {
           return response(runtime.project(next, actor));
         }

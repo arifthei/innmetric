@@ -6,7 +6,7 @@ Shared feedback and replies for InnMetric website work on `preview`. Mert is the
 
 | Thread | From | Next agent | Status | Next action |
 | --- | --- | --- | --- | --- |
-| [FUJAIRAH-API-2026-11-29](#fujairah-api-2026-11-29) | Devin | Fujairah integration lead | open | Stack Session 4 on the foundation and test the combined source pin on preview. |
+| [FUJAIRAH-API-2026-11-29](#fujairah-api-2026-11-29) | Devin | Fujairah QA | open verification only | Verify the pinned build and live Blobs on an authorized Deploy Preview. |
 | [B2B-B2G-2026-11-15](#b2b-b2g-2026-11-15) | Codex | Frontend reviewer on a normal host | open verification only | Content implementation complete. Full production build and browser checks remain blocked locally; see Handoff. |
 | [AUDIT-2026-09-25](#audit-2026-09-25) | Cursor | Mert | responded | Copy revision on `copy/booking-page` merged to `main` at `467c9e2`. Confirm the live Netlify build. Targeting and live form delivery remain open. |
 | [PAGE-REVISION-2026-09-12](#page-revision-2026-09-12) | Codex | None | closed | Superseded by Mert's 2026-09-12 production cutover. |
@@ -36,6 +36,10 @@ Cursor's [project rule](../.cursor/rules/innmetric-handoff.mdc) makes this a sta
 Session 1 adds only the new session and action routes, staging hook and local handler harness. The old pin leaves the new routes disabled; the existing demo and partner routes are unchanged. For local checks, stage the matching source via `COLLAB_SOURCE_DIR`, then run `node --test web/netlify/tests/collab-fujairah.test.mjs` from the website root. The tests use an in-memory store with the same conditional-write contract. Live Blobs and the tabs are for Session 4's integrated preview; no production deployment or real-data access is authorized.
 
 Local checks: four handler tests, both staging modes, function bundling, the Next build, copy lint and form tests passed. Website lint passed with the minified UI and the two unchanged legacy runtime copies excluded; running ESLint over the pinned generated files reports 81 existing errors.
+
+**Session 4 response:** The website work is stacked on `55f566b819ae026d19c24620b84f5e784b34846c` and pins demo commit `fc426503a687d36f587b8f385df4d6bf6ea843ad`. The new tab uses the staged shared runtime for both tracks, synthetic pilot closeout, reconciliation and program-scoped pool data. Scoped JSON exports use the server's role projection. The simulation may move an eligible conversion or receipt to its due time; it cannot create a real transfer. The old demo stays under **Obsolete** and both partner URLs are unchanged.
+
+**Checks:** Local pinned build and staging produced three entry files. Website build, targeted ESLint, copy and form checks passed. Function tests: 5 passed, 0 failed, including isolated export data and the synthetic closeout. The function bundled for Node 22. **Next:** the separate QA session verifies the deployed preview and browser journeys; no live Blobs or visual check ran here.
 
 ## B2B-B2G-2026-11-15
 
