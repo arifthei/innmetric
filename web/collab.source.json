@@ -1,11 +1,11 @@
 {
   "repository": "https://github.com/arifthei/innmetric-replit.git",
-  "commit": "778835c5fc2cbfabd23f563dc12d907f0eb33422",
+  "commit": "2855c1850281a14667b74ed5e624412a5d905d0e",
   "package": "@workspace/innmetric-pitch",
   "dist": "artifacts/innmetric-pitch/dist/public",
   "basePath": "/collab/",
   "apiBase": "/collab/api",
-  "entryRoutes": ["partners/ireckonu", "partners/torus-legacy"],
+  "entryRoutes": [],
   "port": 4173,
   "pnpm": "10.34.9"
 }
