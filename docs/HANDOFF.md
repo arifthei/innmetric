@@ -2,7 +2,7 @@
 
 ## /collab and /collab2 split · 2026-11-30
 
-`/collab/` now stages only the InnMetric x Fujairah B2G build (`web/collab.source.json`, `entryRoutes: []`), backed by `collab-fujairah.mjs` at `/collab/api/fujairah/*`. The legacy programme demo and Ireckonu / Torus Legacy partner pages move to `/collab2/` (`web/collab2.source.json`, `buildScript: "build:obsolete"`), backed by `collab-demo.mjs` at `/collab2/api/*` (store `collab-demo-v1`), hidden with `X-Robots-Tag: noindex, nofollow`. Legacy `/collab/?tab=obsolete` and `/collab/partners/*` URLs 301-redirect to `/collab2/`. Both source files temporarily point at Replit PR #10 (`188bfd61ab61`) until PR #10 merges to `main`, at which point both must repin to the `main` merge commit before merging this PR into `preview`.
+`/collab/` now stages only the InnMetric x Fujairah B2G build (`web/collab.source.json`, `entryRoutes: []`), backed by `collab-fujairah.mjs` at `/collab/api/fujairah/*`. The legacy programme demo and Ireckonu / Torus Legacy partner pages move to `/collab2/` (`web/collab2.source.json`, `buildScript: "build:obsolete"`), backed by `collab-demo.mjs` at `/collab2/api/*` (store `collab-demo-v1`), hidden with `X-Robots-Tag: noindex, nofollow`. Legacy `/collab/?tab=obsolete` and `/collab/partners/*` URLs 301-redirect to `/collab2/`. Both source files pin `arifthei/innmetric-replit@2855c1850281a14667b74ed5e624412a5d905d0e` from `main` (Replit PR #10).
 
 ## Fujairah collaboration preview · 2026-11-29
 
