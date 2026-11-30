@@ -21,4 +21,5 @@ web/public/__forms.html
 signatures/
 # Built from innmetric-replit by web/scripts/stage-collab.mjs during the Netlify build.
 web/public/collab/
+web/public/collab2/
 web/netlify/collab-runtime/
