@@ -19,23 +19,11 @@
   package = "@netlify/plugin-nextjs"
 
 # Canonical URLs for /collab/ (Fujairah) and /collab2/ (obsolete demo + partners) end in a slash.
-# A redirect rule cannot add it (Netlify matches /path and /path/ alike, so the rule would loop);
-# the edge function only runs on these slash-less paths.
+# A redirect rule cannot add it (Netlify matches /path and /path/ alike, so the rule would loop), and
+# edge function `path` also matches trailing slashes; `pattern` restricts this to slash-less paths only.
 [[edge_functions]]
   function = "collab-trailing-slash"
-  path = "/collab"
-
-[[edge_functions]]
-  function = "collab-trailing-slash"
-  path = "/collab2"
-
-[[edge_functions]]
-  function = "collab-trailing-slash"
-  path = "/collab2/partners/ireckonu"
-
-[[edge_functions]]
-  function = "collab-trailing-slash"
-  path = "/collab2/partners/torus-legacy"
+  pattern = "^/(collab|collab2|collab2/partners/ireckonu|collab2/partners/torus-legacy)$"
 
 [[headers]]
   for = "/*"
