@@ -2,6 +2,8 @@
 
 ## Unreleased · Fujairah collaboration preview
 
+Updated the `/collab/` source pin so rolled-back repair evidence can no longer be signed off or counted in programme savings, including on previously reconciled worksheets. The obsolete build pin is unchanged.
+
 Pinned the integrated Fujairah demo. The main `/collab/` tab uses the isolated synthetic session API for Department introductions, pilot closeout, measurement and scoped exports. The **Obsolete** tab keeps the existing demo and its backend accessible; partner URLs are unchanged.
 
 Repair approval and worksheet decisions now show their review inputs. Booking history stays available after conversion, and changing a future pool cycle's basis preserves its dates.

@@ -2,6 +2,8 @@
 
 ## Unreleased · Fujairah collaboration preview
 
+If a repair is rolled back, prepare and sign a new comparison before its savings can be included in the programme export.
+
 The Fujairah demo opens by default at `/collab/`. Switch among InnMetric, Department and hotel views to try the two participation tracks. The workspace uses synthetic data and does not move money. Use **Obsolete** to open the previous demo or follow the unchanged partner URLs.
 
 Sign the pilot and retest a currently applied repair before preparing a comparison worksheet. After the pilot ends, a post-only worksheet can be prepared without a retest. The demo clock must reach the selected post-period evidence date before preparation or signing. Review the sources, periods and revision before signing. Booking results remain read-only after the pilot closes.
