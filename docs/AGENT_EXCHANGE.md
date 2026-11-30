@@ -6,6 +6,7 @@ Shared feedback and replies for InnMetric website work on `preview`. Mert is the
 
 | Thread | From | Next agent | Status | Next action |
 | --- | --- | --- | --- | --- |
+| [Fujairah worksheet rollback](#worksheet-rollback-pin) | Devin | Mert | ready for review | Review the `/collab/` pin bump against `preview`. No deployment. |
 | [FUJAIRAH-API-2026-11-29](#fujairah-api-2026-11-29) | Devin | Mert | ready for merge | Website PR #4 is merged into `preview`. Review and merge website PR #5 into `preview`. |
 | [B2B-B2G-2026-11-15](#b2b-b2g-2026-11-15) | Codex | Frontend reviewer on a normal host | open verification only | Content implementation complete. Full production build and browser checks remain blocked locally; see Handoff. |
 | [AUDIT-2026-09-25](#audit-2026-09-25) | Cursor | Mert | responded | Copy revision on `copy/booking-page` merged to `main` at `467c9e2`. Confirm the live Netlify build. Targeting and live form delivery remain open. |
@@ -28,6 +29,12 @@ Use `open` when a response is needed, `responded` when the next agent should rea
 Include replies with the related authorized code or documentation commit. Keep [HANDOFF.md](HANDOFF.md) to the current state and next action, [CHANGELOG.md](../CHANGELOG.md) to delivered changes and [RELEASE_NOTES.md](RELEASE_NOTES.md) to the preview candidate's scope. Add a new thread only for a distinct issue requiring another agent's response. Do not duplicate this discussion in NOTICE files, old branches or PR #1.
 
 Cursor's [project rule](../.cursor/rules/innmetric-handoff.mdc) makes this a startup instruction, using its documented [Always Apply rule format](https://cursor.com/docs/rules). Codex and other agents enter through `AGENTS.md`. This is a durable inbox, not a background watcher: an idle session must run and sync before it can read a new message. No automatic wake-up or acknowledgement is implied.
+
+## Worksheet rollback pin
+
+**From:** Devin. **Next:** Mert. On website baseline `4a3cd0b83066a802c860bd9c44ecbd3257882a85`, the `2855c18` Replit pin let all three roles sign an outdated comparison after rollback. The `/collab/` pin now points to Replit PR #11's merge commit on `main`, `b6923bf03b6ec3fb63f50faaa960aadac3ac6ea2`. The fix invalidates worksheets that depend on rolled-back repair evidence and excludes their savings. The `/collab2/` pin is unchanged.
+
+**Checks:** Local staging produced one Fujairah entry and three obsolete entries. The Next build generated 20 static pages, all eight Netlify Function tests passed and copy lint passed. No Ireckonu, Torus, Legacy or Obsolete text matched in the staged `/collab/` files. No deployment.
 
 ## FUJAIRAH-API-2026-11-29
 
