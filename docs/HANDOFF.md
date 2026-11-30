@@ -1,5 +1,9 @@
 # Current handoff
 
+## /collab and /collab2 split · 2026-11-30
+
+`/collab/` now stages only the InnMetric x Fujairah B2G build (`web/collab.source.json`, `entryRoutes: []`), backed by `collab-fujairah.mjs` at `/collab/api/fujairah/*`. The legacy programme demo and Ireckonu / Torus Legacy partner pages move to `/collab2/` (`web/collab2.source.json`, `buildScript: "build:obsolete"`), backed by `collab-demo.mjs` at `/collab2/api/*` (store `collab-demo-v1`), hidden with `X-Robots-Tag: noindex, nofollow`. Legacy `/collab/?tab=obsolete` and `/collab/partners/*` URLs 301-redirect to `/collab2/`. Both source files pin `arifthei/innmetric-replit@2855c1850281a14667b74ed5e624412a5d905d0e` from `main` (Replit PR #10).
+
 ## Fujairah collaboration preview · 2026-11-29
 
 The website pins `arifthei/innmetric-replit@2d36758353f51521e6268163da997d5c09316a68` from `main` (Replit PR #9). Open `/collab/` for **InnMetric x Fujairah**, or `/collab/?tab=obsolete` for the existing demo. Express and Netlify share the synthetic session clock and settle all due subscriptions when it advances. Hosted Netlify deploys use deploy-scoped Blobs. Ended installments remain assessable under their original terms and eligible receipts can still be recorded after the next cycle is scheduled. Worksheets wait for the selected evidence period and do not count retests of rolled-back repairs. The two partner URLs and legacy backend are unchanged; role selection is not authentication.

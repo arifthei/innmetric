@@ -1,6 +1,6 @@
 [build]
   base = "web"
-  # stage:collab builds the pinned guided demo into web/public/collab/ (see web/collab.source.json).
+  # stage:collab builds /collab/ (collab.source.json) and /collab2/ (collab2.source.json) into web/public/.
   command = "npm --prefix .. run lint:copy && npm run stage:collab && npm run build"
   publish = ".next"
   functions = "netlify/functions"
@@ -18,19 +18,12 @@
 [[plugins]]
   package = "@netlify/plugin-nextjs"
 
-# Guided demo at /collab/: canonical URLs end in a slash. A redirect rule cannot add it (Netlify matches
-# /path and /path/ alike, so the rule would loop); the edge function only runs on these three paths.
+# Canonical URLs for /collab/ (Fujairah) and /collab2/ (obsolete demo + partners) end in a slash.
+# A redirect rule cannot add it (Netlify matches /path and /path/ alike, so the rule would loop), and
+# edge function `path` also matches trailing slashes; `pattern` restricts this to slash-less paths only.
 [[edge_functions]]
   function = "collab-trailing-slash"
-  path = "/collab"
-
-[[edge_functions]]
-  function = "collab-trailing-slash"
-  path = "/collab/partners/ireckonu"
-
-[[edge_functions]]
-  function = "collab-trailing-slash"
-  path = "/collab/partners/torus-legacy"
+  pattern = "^/(collab|collab2|collab2/partners/ireckonu|collab2/partners/torus-legacy)$"
 
 [[headers]]
   for = "/*"
@@ -59,6 +52,16 @@
     Cache-Control = "public, max-age=31536000, immutable"
 
 [[headers]]
+  for = "/collab2/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
+[[headers]]
+  for = "/collab2/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
   for = "/robots.txt"
   [headers.values]
     Content-Type = "text/plain; charset=utf-8"
@@ -80,22 +83,59 @@
   status = 301
   force = true
 
-# The collab-demo function owns the three demo API routes and uses this release's fixtures.
+# The collab-fujairah function owns /collab/api/fujairah/*; collab-demo owns /collab2/api/*.
 
-# Known demo entry points only. No /collab/* fallback, so a missing asset stays a 404.
+# Legacy /collab/ entry points redirect to /collab2/.
+[[redirects]]
+  from = "/collab/"
+  query = { tab = "obsolete" }
+  to = "/collab2/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/collab/partners/ireckonu"
+  to = "/collab2/partners/ireckonu/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/collab/partners/ireckonu/"
+  to = "/collab2/partners/ireckonu/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/collab/partners/torus-legacy"
+  to = "/collab2/partners/torus-legacy/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/collab/partners/torus-legacy/"
+  to = "/collab2/partners/torus-legacy/"
+  status = 301
+  force = true
+
+# Known entry points only. No /collab/* or /collab2/* fallback, so a missing asset stays a 404.
 [[redirects]]
   from = "/collab/"
   to = "/collab/index.html"
   status = 200
 
 [[redirects]]
-  from = "/collab/partners/ireckonu/"
-  to = "/collab/partners/ireckonu/index.html"
+  from = "/collab2/"
+  to = "/collab2/index.html"
   status = 200
 
 [[redirects]]
-  from = "/collab/partners/torus-legacy/"
-  to = "/collab/partners/torus-legacy/index.html"
+  from = "/collab2/partners/ireckonu/"
+  to = "/collab2/partners/ireckonu/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/collab2/partners/torus-legacy/"
+  to = "/collab2/partners/torus-legacy/index.html"
   status = 200
 
 [[redirects]]

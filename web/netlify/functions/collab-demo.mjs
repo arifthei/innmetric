@@ -6,8 +6,8 @@ import { ApplyProgrammeDemoActionBody, ApplyProgrammeDemoActionHeader } from "..
 import programme from "../collab-runtime/programme-demo.json" with { type: "json" };
 import hotel from "../collab-runtime/hotel-service.json" with { type: "json" };
 
-const base = "/collab/api";
-export const config = { path: ["/collab/api/healthz", "/collab/api/demo", "/collab/api/demo/actions", "/collab/api/demo/export"] };
+const base = "/collab2/api";
+export const config = { path: ["/collab2/api/healthz", "/collab2/api/demo", "/collab2/api/demo/actions", "/collab2/api/demo/export"] };
 const headers = { "Cache-Control": "private, no-store", "Vary": "X-Demo-Session" };
 const actionSchema = ApplyProgrammeDemoActionBody.strict();
 
@@ -77,32 +77,36 @@ async function sessionRequest(store, sessionId, action, exporting) {
   throw new DemoDomainError("Another change was just saved. Try again.", 409);
 }
 
-export default async function handler(request) {
-  try {
-    const path = new URL(request.url).pathname.replace(/\/$/, "");
-    const writing = path === base + "/demo/actions";
-    const exporting = path === base + "/demo/export";
-    if (!config.path.includes(path)) throw new DemoDomainError("Unknown demo route.", 404);
-    if (request.method !== (writing ? "POST" : "GET")) throw new DemoDomainError("Method unavailable.", 405);
-    if (path === base + "/healthz") return Response.json({ status: "ok" }, { headers });
-    const rawId = request.headers.get("x-demo-session") ?? (!writing && !exporting ? randomUUID() : null);
-    const session = ApplyProgrammeDemoActionHeader.shape["X-Demo-Session"].safeParse(rawId);
-    if (!session.success) throw new DemoDomainError("A demo session ID is required.", 400);
-    let action;
-    if (writing) {
-      const body = await request.text();
-      if (body.length > 16000) throw new DemoDomainError("The demo action is too large.", 413);
-      let input;
-      try { input = JSON.parse(body); } catch { throw new DemoDomainError("Invalid JSON.", 400); }
-      const parsed = actionSchema.safeParse(input);
-      if (!parsed.success) throw new DemoDomainError("Invalid demo action.", 400);
-      action = parsed.data;
+export function createDemoHandler({ getStore: resolveStore } = {}) {
+  return async function handler(request) {
+    try {
+      const path = new URL(request.url).pathname.replace(/\/$/, "");
+      const writing = path === base + "/demo/actions";
+      const exporting = path === base + "/demo/export";
+      if (!config.path.includes(path)) throw new DemoDomainError("Unknown demo route.", 404);
+      if (request.method !== (writing ? "POST" : "GET")) throw new DemoDomainError("Method unavailable.", 405);
+      if (path === base + "/healthz") return Response.json({ status: "ok" }, { headers });
+      const rawId = request.headers.get("x-demo-session") ?? (!writing && !exporting ? randomUUID() : null);
+      const session = ApplyProgrammeDemoActionHeader.shape["X-Demo-Session"].safeParse(rawId);
+      if (!session.success) throw new DemoDomainError("A demo session ID is required.", 400);
+      let action;
+      if (writing) {
+        const body = await request.text();
+        if (body.length > 16000) throw new DemoDomainError("The demo action is too large.", 413);
+        let input;
+        try { input = JSON.parse(body); } catch { throw new DemoDomainError("Invalid JSON.", 400); }
+        const parsed = actionSchema.safeParse(input);
+        if (!parsed.success) throw new DemoDomainError("Invalid demo action.", 400);
+        action = parsed.data;
+      }
+      const store = resolveStore ? resolveStore() : getStore({ name: "collab-demo-v1", consistency: "strong" });
+      return Response.json(await sessionRequest(store, session.data, action, exporting), { headers });
+    } catch (error) {
+      if (error instanceof DemoDomainError) return Response.json({ error: error.message }, { status: error.statusCode, headers });
+      console.error("Collab demo request failed", error.name, error.message);
+      return Response.json({ error: "The demo could not load. Please try again." }, { status: 503, headers });
     }
-    const store = getStore({ name: "collab-demo-v1", consistency: "strong" });
-    return Response.json(await sessionRequest(store, session.data, action, exporting), { headers });
-  } catch (error) {
-    if (error instanceof DemoDomainError) return Response.json({ error: error.message }, { status: error.statusCode, headers });
-    console.error("Collab demo request failed", error.name, error.message);
-    return Response.json({ error: "The demo could not load. Please try again." }, { status: 503, headers });
-  }
+  };
 }
+
+export default createDemoHandler();
