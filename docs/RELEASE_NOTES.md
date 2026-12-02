@@ -2,7 +2,7 @@
 
 ## 2026-12-02 · Fujairah proposal
 
-Open `/fujairah/` for the proposed 45-day pilot, responsibilities, terms, data controls, measurement, verification, KPIs, tourism benefits and Badreya Q&A. Scenario Calculator models monthly phase-2 subscription income only. Its values are illustrative; commercial terms remain TBD. Pilot pool and transfers stay AED 0. Print proposal includes every section.
+Open `/fujairah/` for the proposed 45-day pilot, responsibilities, terms, data controls, measurement, verification, KPIs, tourism benefits and Questions & Answers. The department-facing proposal uses no personal names. Scenario Calculator models monthly phase-2 subscription income only. Its values are illustrative; commercial terms remain TBD. Pilot pool and transfers stay AED 0. Print proposal includes every section.
 
 ## Unreleased · Fujairah collaboration preview
 
