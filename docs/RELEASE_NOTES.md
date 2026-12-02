@@ -1,5 +1,9 @@
 # Release notes
 
+## 2026-12-02 · Fujairah proposal
+
+Open `/fujairah/` for the proposed 45-day pilot, responsibilities, terms, data controls, measurement, verification, KPIs, tourism benefits and Badreya Q&A. Scenario Calculator models monthly phase-2 subscription income only. Its values are illustrative; commercial terms remain TBD. Pilot pool and transfers stay AED 0. Print proposal includes every section.
+
 ## Unreleased · Fujairah collaboration preview
 
 If a repair is rolled back, prepare and sign a new comparison before its savings can be included in the programme export.
