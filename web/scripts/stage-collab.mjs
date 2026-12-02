@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 /**
  * Builds the InnMetric collaboration apps (github.com/arifthei/innmetric-replit) at the commits pinned in
- * collab.source.json (/collab/, Fujairah B2G) and collab2.source.json (/collab2/, Obsolete demo + partners)
+ * collab.source.json (/collab/, Fujairah B2G), collab2.source.json (/collab2/, Obsolete demo + partners)
+ * and fujairah.source.json (/fujairah/, proposal only)
  * and stages them into web/public/ before the Next build. Netlify CI runs this from netlify.toml; outputs
  * are not committed.
  *
@@ -18,7 +19,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const webDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const configFiles = ["collab.source.json", "collab2.source.json"];
+const configFiles = ["collab.source.json", "collab2.source.json", "fujairah.source.json"];
 
 function fail(message) {
   console.error(`[stage-collab] ${message}`);
@@ -30,7 +31,7 @@ function loadConfig(fileName) {
   const buildScript = config.buildScript ?? "build";
   if (!/^[0-9a-f]{40}$/.test(config.commit)) fail(`${fileName}: commit must be a full 40-character SHA.`);
   if (!/^\/[a-z0-9-]+\/$/.test(config.basePath)) fail(`${fileName}: basePath must look like /collab/.`);
-  if (!config.apiBase.startsWith(config.basePath)) fail(`${fileName}: apiBase must live under basePath.`);
+  if (config.apiBase !== undefined && !config.apiBase.startsWith(config.basePath)) fail(`${fileName}: apiBase must live under basePath.`);
   if (!/^[a-z0-9:_-]+$/i.test(buildScript)) fail(`${fileName}: invalid buildScript "${buildScript}".`);
   if (!Array.isArray(config.entryRoutes)) fail(`${fileName}: entryRoutes must be an array.`);
   for (const route of config.entryRoutes) {
@@ -126,8 +127,9 @@ try {
       NODE_ENV: "production",
       BASE_PATH: config.basePath,
       PORT: String(config.port),
-      VITE_DEMO_API_BASE: config.apiBase,
     };
+    delete buildEnv.VITE_DEMO_API_BASE;
+    if (config.apiBase) buildEnv.VITE_DEMO_API_BASE = config.apiBase;
     run("npx", [...pnpm, "--filter", config.package, "run", config.buildScript], {
       cwd: checkout.sourceDir,
       env: buildEnv,

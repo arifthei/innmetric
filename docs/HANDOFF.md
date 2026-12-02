@@ -1,5 +1,11 @@
 # Current handoff
 
+## Fujairah proposal · 2026-12-02
+
+Mert approved the answer drafts and release to main after checks. `/fujairah/` is a separate proposal build pinned by `web/fujairah.source.json`; `/collab/` and `/collab2/` keep their exact pins. The proposal has no API or live data. Next.js owns the exact entry rewrite and noindex header; Netlify configuration and service settings are untouched. [App PR #13](https://github.com/arifthei/innmetric-replit/pull/13) merged as `cebf49328d0c85aa06f100d70169ed9305d3dee9`; its tree matches browser-tested `f33d613`. The source pin now uses that merged main revision.
+
+Targeted app typecheck, six calculator tests, three isolated builds, site staging/build, copy lint, forms and seven existing API regression tests passed. Site ESLint passed with generated-bundle warnings. Browser QA passed locally and on the hosted preview at 1280/375/320 px: all sections, Q&A links, mobile deep links, calculator, full print PDF and exact routing/asset/404 behavior. No proposal runtime errors or API requests. [Recording](https://app.devin.ai/sessions/eea14c1f9a624d3a87824a4a7694cc23?testRecording=e33013ba-6b94-4280-a607-c7e1ebdaca7c). Full workspace typecheck has an unrelated existing nullable-total error in `innmetric-presentation/src/widgets/ImportedChart.tsx:78`. Next: merge [site PR #10](https://github.com/arifthei/innmetric/pull/10) once its final pin checks pass, then confirm automatic production publication.
+
 ## Fujairah worksheet rollback
 
 `/collab/` pins the Replit PR #11 merge commit `b6923bf03b6ec3fb63f50faaa960aadac3ac6ea2`. A worksheet loses sign-off eligibility when its qualifying repair evidence is rolled back. A comparison also drops from programme savings, even if it had already been signed. The `/collab2/` source pin stays at `2855c18`. Next: Mert reviews the pin bump against `preview`. No deployment.

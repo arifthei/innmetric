@@ -22,4 +22,5 @@ signatures/
 # Built from innmetric-replit by web/scripts/stage-collab.mjs during the Netlify build.
 web/public/collab/
 web/public/collab2/
+web/public/fujairah/
 web/netlify/collab-runtime/
