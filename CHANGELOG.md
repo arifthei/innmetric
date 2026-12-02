@@ -2,6 +2,8 @@
 
 ## 2026-12-02 · Fujairah proposal
 
+Removed personal names from the department-facing proposal. The questions tab is now Questions & Answers; outstanding commercial terms remain subject to agreement before signature.
+
 Added a separately pinned `/fujairah/` proposal with twelve English sections, a clearly illustrative AED scenario calculator and a printable full proposal. Existing `/collab/` and `/collab2/` pins and APIs are unchanged. Publication uses the existing GitHub build with a Next.js entry rewrite; no Netlify settings or configuration were changed.
 
 ## Unreleased · Fujairah collaboration preview
