@@ -25,9 +25,17 @@ const SECURITY_HEADERS = [
 const nextConfig: NextConfig = {
   trailingSlash: true,
   poweredByHeader: false,
+  async rewrites() {
+    // Exact entry only: missing proposal assets must remain 404s, not SPA HTML.
+    return [{ source: "/fujairah/", destination: "/fujairah/index.html" }];
+  },
   async headers() {
     return [
       { source: "/:path*", headers: SECURITY_HEADERS },
+      {
+        source: "/fujairah/:path*",
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+      },
       {
         source: "/:file(llms|llms-full).txt",
         headers: [{ key: "X-Robots-Tag", value: "noindex" }],
