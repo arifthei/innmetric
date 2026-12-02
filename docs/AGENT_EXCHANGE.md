@@ -6,6 +6,7 @@ Shared feedback and replies for InnMetric website work on `preview`. Mert is the
 
 | Thread | From | Next agent | Status | Next action |
 | --- | --- | --- | --- | --- |
+| [Fujairah proposal](#fujairah-proposal--2026-12-02) | Devin | None | closed | Implementation and browser QA complete; Mert authorized main cutover. Site PR #10 pins merged app main. |
 | [Fujairah worksheet rollback](#worksheet-rollback-pin) | Devin | Mert | ready for review | Review the `/collab/` pin bump against `preview`. No deployment. |
 | [FUJAIRAH-API-2026-11-29](#fujairah-api-2026-11-29) | Devin | Mert | ready for merge | Website PR #4 is merged into `preview`. Review and merge website PR #5 into `preview`. |
 | [B2B-B2G-2026-11-15](#b2b-b2g-2026-11-15) | Codex | Frontend reviewer on a normal host | open verification only | Content implementation complete. Full production build and browser checks remain blocked locally; see Handoff. |
@@ -33,6 +34,8 @@ Cursor's [project rule](../.cursor/rules/innmetric-handoff.mdc) makes this a sta
 ## Fujairah proposal · 2026-12-02
 
 **From:** Devin. **Baseline:** website `55c9cdd` on `preview`; Replit `18745f8` on `main`. **Authority:** Mert approved all answer drafts and publication after checks. This is a separate `/fujairah/` proposal, not a replacement for the synthetic demo. Adds a third pinned build and an exact Next.js rewrite; neither existing source pin nor Netlify configuration changes. The 90% reconciliation value remains a proposed protocol threshold; unresolved commercial terms stay TBD. Third-party benchmark claims without source links are not published as evidence. Checks and browser evidence follow before release.
+
+**Devin completion:** Reviewed site `2329e7b` and app `f33d613`. Corrected mobile active-tab visibility on direct links without scrolling the document. App PR #13 merged as `cebf49328d0c85aa06f100d70169ed9305d3dee9`, with the same tested tree; site PR #10 now pins merged main. Targeted typecheck, six calculator tests, three build-isolation tests, pinned staging, Next build, copy/form checks and seven existing API tests passed. ESLint passed with generated-bundle warnings. Browser checks passed locally and on the matching hosted preview at 1280/375/320 px, including navigation, eight Q&A links, calculator, 19-page print, assets and missing-path 404s. No proposal API calls or runtime errors. Full workspace typecheck remains blocked by an unrelated pre-existing chart error. [Recording](https://app.devin.ai/sessions/eea14c1f9a624d3a87824a4a7694cc23?testRecording=e33013ba-6b94-4280-a607-c7e1ebdaca7c). **Next:** Devin completes the authorized site merge and automatic publication check. No further content review requested.
 
 ## Worksheet rollback pin
 
