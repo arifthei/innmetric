@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-02 · Fujairah proposal
+
+Added a separately pinned `/fujairah/` proposal with twelve English sections, a clearly illustrative AED scenario calculator and a printable full proposal. Existing `/collab/` and `/collab2/` pins and APIs are unchanged. Publication uses the existing GitHub build with a Next.js entry rewrite; no Netlify settings or configuration were changed.
+
 ## Unreleased · Fujairah collaboration preview
 
 Updated the `/collab/` source pin so rolled-back repair evidence can no longer be signed off or counted in programme savings, including on previously reconciled worksheets. The obsolete build pin is unchanged.

@@ -1,5 +1,9 @@
 # Current handoff
 
+## Fujairah proposal · 2026-12-02
+
+Mert approved the answer drafts and release to main after checks. `/fujairah/` is a separate proposal build pinned by `web/fujairah.source.json`; `/collab/` and `/collab2/` keep their exact pins. The existing staging command now builds three apps. The proposal has no API or live data. Next.js owns the exact entry rewrite and noindex header; Netlify configuration and service settings are untouched. Build, browser verification and release are in progress.
+
 ## Fujairah worksheet rollback
 
 `/collab/` pins the Replit PR #11 merge commit `b6923bf03b6ec3fb63f50faaa960aadac3ac6ea2`. A worksheet loses sign-off eligibility when its qualifying repair evidence is rolled back. A comparison also drops from programme savings, even if it had already been signed. The `/collab2/` source pin stays at `2855c18`. Next: Mert reviews the pin bump against `preview`. No deployment.

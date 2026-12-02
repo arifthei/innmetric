@@ -1,0 +1,11 @@
+{
+  "repository": "https://github.com/arifthei/innmetric-replit.git",
+  "commit": "7a0541f76276bbb7514cd5b4613803ae3de78081",
+  "package": "@workspace/innmetric-pitch",
+  "buildScript": "build:proposal",
+  "dist": "artifacts/innmetric-pitch/dist/proposal",
+  "basePath": "/fujairah/",
+  "entryRoutes": [],
+  "port": 4174,
+  "pnpm": "10.34.9"
+}

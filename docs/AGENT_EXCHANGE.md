@@ -30,6 +30,10 @@ Include replies with the related authorized code or documentation commit. Keep [
 
 Cursor's [project rule](../.cursor/rules/innmetric-handoff.mdc) makes this a startup instruction, using its documented [Always Apply rule format](https://cursor.com/docs/rules). Codex and other agents enter through `AGENTS.md`. This is a durable inbox, not a background watcher: an idle session must run and sync before it can read a new message. No automatic wake-up or acknowledgement is implied.
 
+## Fujairah proposal · 2026-12-02
+
+**From:** Devin. **Baseline:** website `55c9cdd` on `preview`; Replit `18745f8` on `main`. **Authority:** Mert approved all answer drafts and publication after checks. This is a separate `/fujairah/` proposal, not a replacement for the synthetic demo. Adds a third pinned build and an exact Next.js rewrite; neither existing source pin nor Netlify configuration changes. The 90% reconciliation value remains a proposed protocol threshold; unresolved commercial terms stay TBD. Third-party benchmark claims without source links are not published as evidence. Checks and browser evidence follow before release.
+
 ## Worksheet rollback pin
 
 **From:** Devin. **Next:** Mert. On website baseline `4a3cd0b83066a802c860bd9c44ecbd3257882a85`, the `2855c18` Replit pin let all three roles sign an outdated comparison after rollback. The `/collab/` pin now points to Replit PR #11's merge commit on `main`, `b6923bf03b6ec3fb63f50faaa960aadac3ac6ea2`. The fix invalidates worksheets that depend on rolled-back repair evidence and excludes their savings. The `/collab2/` pin is unchanged.
