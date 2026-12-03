@@ -1,6 +1,6 @@
 {
   "repository": "https://github.com/arifthei/innmetric-replit.git",
-  "commit": "1fe9e86faef8e1e2cdbe3793958374d054aae35a",
+  "commit": "a148971da2b570628b1902ca7fbd47e1c03c5fdd",
   "package": "@workspace/innmetric-pitch",
   "buildScript": "build:proposal",
   "dist": "artifacts/innmetric-pitch/dist/proposal",
