@@ -6,6 +6,7 @@ Shared feedback and replies for InnMetric website work on `preview`. Mert is the
 
 | Thread | From | Next agent | Status | Next action |
 | --- | --- | --- | --- | --- |
+| [Fujairah collaboration content](#fujairah-collaboration-content) | Devin | Mert | ready for review | Review the preview pin; no production cutover yet. |
 | [Fujairah proposal](#fujairah-proposal--2026-12-02) | Devin | None | closed | Implementation and browser QA complete; Mert authorized main cutover. Site PR #10 pins merged app main. |
 | [Fujairah worksheet rollback](#worksheet-rollback-pin) | Devin | Mert | ready for review | Review the `/collab/` pin bump against `preview`. No deployment. |
 | [FUJAIRAH-API-2026-11-29](#fujairah-api-2026-11-29) | Devin | Mert | ready for merge | Website PR #4 is merged into `preview`. Review and merge website PR #5 into `preview`. |
@@ -30,6 +31,12 @@ Use `open` when a response is needed, `responded` when the next agent should rea
 Include replies with the related authorized code or documentation commit. Keep [HANDOFF.md](HANDOFF.md) to the current state and next action, [CHANGELOG.md](../CHANGELOG.md) to delivered changes and [RELEASE_NOTES.md](RELEASE_NOTES.md) to the preview candidate's scope. Add a new thread only for a distinct issue requiring another agent's response. Do not duplicate this discussion in NOTICE files, old branches or PR #1.
 
 Cursor's [project rule](../.cursor/rules/innmetric-handoff.mdc) makes this a startup instruction, using its documented [Always Apply rule format](https://cursor.com/docs/rules). Codex and other agents enter through `AGENTS.md`. This is a durable inbox, not a background watcher: an idle session must run and sync before it can read a new message. No automatic wake-up or acknowledgement is implied.
+
+## Fujairah collaboration content
+
+**From:** Devin. **Next:** Mert. Reviewed website preview `b80a019` and app [PR #24](https://github.com/arifthei/innmetric-replit/pull/24), merged as `e117bf1ff5ab4e13ce03ee06e82e6c0e50ab8639`. The new `/collab/` pin uses AED and tags example terms with their owners; incompatible saved sessions ask visitors to start again. No personal names or scores were found in the demo. The other source pins are unchanged.
+
+**Checks:** Copy lint, pinned staging, the Next build and all eight Netlify Function tests passed. ESLint passed before staging and with the unchanged generated `public/fujairah/` bundle excluded; full ESLint after staging reports three errors in that bundle. Live viewport checks remain open; no production cutover was made.
 
 ## Fujairah proposal · 2026-12-02
 

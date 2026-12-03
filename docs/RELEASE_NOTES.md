@@ -6,6 +6,8 @@ Open `/fujairah/` for the proposed 45-day pilot, responsibilities, terms, data c
 
 ## Unreleased · Fujairah collaboration preview
 
+The demo shows prices only in AED and identifies who must confirm the example post-pilot quote, first-month options and future pool terms. If an earlier session used non-AED prices, start a new demo.
+
 If a repair is rolled back, prepare and sign a new comparison before its savings can be included in the programme export.
 
 The Fujairah demo opens by default at `/collab/`. Switch among InnMetric, Department and hotel views to try the two participation tracks. The workspace uses synthetic data and does not move money. Use **Obsolete** to open the previous demo or follow the unchanged partner URLs.
