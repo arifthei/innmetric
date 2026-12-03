@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-03 · Fujairah Q&A
+
+Repinned `/fujairah/` to [app PR #23](https://github.com/arifthei/innmetric-replit/pull/23), which keeps the open question toggle inside its row. The `/collab/` and `/collab2/` pins are unchanged.
+
 ## 2026-12-03 · Fujairah proposal
 
 Repinned `/fujairah/` to the integrated proposal from [app PR #22](https://github.com/arifthei/innmetric-replit/pull/22). Timeline and Scenario Calculator use the same adjustable pilot inputs. The proposal clarifies staffing assumptions, evidence and commercial terms, keeps later services outside the pilot and contains no scores or self-assessment. The `/collab/` and `/collab2/` pins are unchanged.
