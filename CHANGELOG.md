@@ -16,6 +16,8 @@ Added a separately pinned `/fujairah/` proposal with twelve English sections, a 
 
 ## Unreleased · Fujairah collaboration preview
 
+Repinned `/collab/` to [app PR #24](https://github.com/arifthei/innmetric-replit/pull/24). Prices in the synthetic demo use AED. The post-pilot quote, introductory offer and future pool terms are examples tagged with their decision owners. Saved sessions with legacy non-AED prices ask visitors to start a new demo. The `/collab2/` and `/fujairah/` pins are unchanged.
+
 Updated the `/collab/` source pin so rolled-back repair evidence can no longer be signed off or counted in programme savings, including on previously reconciled worksheets. The obsolete build pin is unchanged.
 
 Pinned the integrated Fujairah demo. The main `/collab/` tab uses the isolated synthetic session API for Department introductions, pilot closeout, measurement and scoped exports. The **Obsolete** tab keeps the existing demo and its backend accessible; partner URLs are unchanged.

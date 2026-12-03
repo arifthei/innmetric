@@ -20,6 +20,10 @@ Mert approved the answer drafts and release to main after checks. `/fujairah/` i
 
 Initial release checks: targeted app typecheck, six calculator tests, three isolated builds, site staging/build, copy lint, forms and seven existing API regression tests passed. Site ESLint passed with generated-bundle warnings. Browser QA passed locally and on the hosted preview at 1280/375/320 px: all sections, Q&A links, mobile deep links, calculator, full print PDF and exact routing/asset/404 behavior. No proposal runtime errors or API requests. [Recording](https://app.devin.ai/sessions/eea14c1f9a624d3a87824a4a7694cc23?testRecording=e33013ba-6b94-4280-a607-c7e1ebdaca7c) covers the initial release, not the corrected wording. Full workspace typecheck has an unrelated existing nullable-total error in `innmetric-presentation/src/widgets/ImportedChart.tsx:78`. Site PR #10 merged and the initial release was confirmed live. Next: publish the public-wording correction above.
 
+## Fujairah collaboration content · 2026-12-03
+
+`web/collab.source.json` on preview pins [app PR #24](https://github.com/arifthei/innmetric-replit/pull/24) at `e117bf1ff5ab4e13ce03ee06e82e6c0e50ab8639`. Next: review the preview pin and seek separate production cutover approval. After a cutover, confirm [the live build metadata](https://innmetric.com/collab/build.json) and verify the AED prices and owner labels at 320, 375 and 1280 px.
+
 ## Fujairah worksheet rollback
 
 `/collab/` pins the Replit PR #11 merge commit `b6923bf03b6ec3fb63f50faaa960aadac3ac6ea2`. A worksheet loses sign-off eligibility when its qualifying repair evidence is rolled back. A comparison also drops from programme savings, even if it had already been signed. The `/collab2/` source pin stays at `2855c18`. Next: Mert reviews the pin bump against `preview`. No deployment.
