@@ -1,5 +1,11 @@
 # Current handoff
 
+## Fujairah Q&A toggle · 2026-12-03
+
+`web/fujairah.source.json` pins [app PR #23](https://github.com/arifthei/innmetric-replit/pull/23) at merged main commit `a148971da2b570628b1902ca7fbd47e1c03c5fdd`. The app browser test found no horizontal overflow in expanded Q&A rows at 320, 375 and 1280 px.
+
+After the website main merge, verify [the live build metadata](https://innmetric.com/fujairah/build.json) and recheck the expanded Q&A rows at those three widths. The collaboration demo pins are unchanged.
+
 ## Integrated Fujairah proposal · 2026-12-03
 
 `web/fujairah.source.json` now pins [app PR #22](https://github.com/arifthei/innmetric-replit/pull/22) at merged main commit `1fe9e86faef8e1e2cdbe3793958374d054aae35a`. The existing Netlify build stages this proposal separately from `/collab/` and `/collab2/`, whose pins are unchanged.
