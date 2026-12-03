@@ -1,5 +1,11 @@
 # Current handoff
 
+## Integrated Fujairah proposal · 2026-12-03
+
+`web/fujairah.source.json` now pins [app PR #22](https://github.com/arifthei/innmetric-replit/pull/22) at merged main commit `1fe9e86faef8e1e2cdbe3793958374d054aae35a`. The existing Netlify build stages this proposal separately from `/collab/` and `/collab2/`, whose pins are unchanged.
+
+After the website main merge, confirm [the live build metadata](https://innmetric.com/fujairah/build.json) reports the new pin, then verify the live proposal and linked planning controls at 320, 375 and 1280 px. Mert authorized release to main without a deploy preview.
+
 ## Fujairah proposal · 2026-12-02
 
 Public-wording correction: Mert requested institution-facing wording with personal names removed. The questions tab is now Questions & Answers and the commercial note says terms must be agreed before signature. The updated app build rejects personal names in its output. App PR #14 merged as `e226608ff040d45bf5234141928c5dfcb1ea9449`; the proposal pin now uses that merged revision. Republish via the existing GitHub flow; no Netlify changes.
