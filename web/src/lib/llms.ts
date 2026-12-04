@@ -1,4 +1,5 @@
 import { FAQ } from "@/lib/faq";
+import { OVERVIEW } from "@/lib/overview";
 import {
   FIT,
   NOT_FIT,
@@ -30,7 +31,7 @@ ${SERVICE_OFFERS.map((offer) => `- [${offer.title}](${SITE_URL}/services/#${offe
 
 ## Proposed tourism programme
 
-The B2G programme is proposed. A tourism department would hold collected, agreed contributions from verified savings and allocate them to approved hotel improvements and local suppliers. InnMetric provides services and joins the review; it does not hold the pool. Paid hotel services remain separate. Existing departmental support budgets would be tracked separately from savings-funded contributions.
+${OVERVIEW.paidService} ${OVERVIEW.fundNote} ${OVERVIEW.fundTerms}
 
 ## Who it is for
 
@@ -45,9 +46,9 @@ ${list(NOT_FIT)}
 - [Home](${SITE_URL}/): What InnMetric does and who it works with
 - [Services](${SITE_URL}/services/): Audit, repair and ongoing checks with deliverables and limits
 - [How it works](${SITE_URL}/how-it-works/): The three phases and who does what
-- [Tourism programme](${SITE_URL}/tourism-programme/): Proposed department-held fund for hotel improvements and local suppliers
+- [Tourism programme](${SITE_URL}/tourism-programme/): Proposed hotel pilot and fee-funded local supplier work
 - [FAQ](${SITE_URL}/faq/): Booking engine availability, OTA rate differences and service scope
-- [About](${SITE_URL}/about/): The founders, Tunahan Aras and Mert Carikci
+- [About](${SITE_URL}/about/): The team and its experience
 - [Contact](${SITE_URL}/contact/): Describe the booking problem; a founder replies
 
 ## Contact

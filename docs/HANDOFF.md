@@ -1,5 +1,11 @@
 # Current handoff
 
+## Fujairah integration repin · 2026-12-04
+
+On website baseline `63b12b9` (PR #16), all three app manifests now pin [app PR #26](https://github.com/arifthei/innmetric-replit/pull/26) at `752c44bbe2d139e80b089f9612850de660c10c50`. Each route keeps its own build target. The website uses the same voluntary pilot and later fund wording as the proposal and demo.
+
+Copy lint, ESLint, form tests, exact-pin staging and the Next build passed. Local browser checks found no horizontal overflow on home, `/tourism-programme/`, `/fujairah/`, `/collab/` or `/collab2/` at 320, 375 and 1280 px. After publication, verify all three live `build.json` files and repeat the viewport checks.
+
 ## Fujairah Q&A toggle · 2026-12-03
 
 `web/fujairah.source.json` pins [app PR #23](https://github.com/arifthei/innmetric-replit/pull/23) at merged main commit `a148971da2b570628b1902ca7fbd47e1c03c5fdd`. The app browser test found no horizontal overflow in expanded Q&A rows at 320, 375 and 1280 px.

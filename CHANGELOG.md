@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased · Fujairah integration
+
+Repinned `/fujairah/`, `/collab/` and `/collab2/` to [app PR #26](https://github.com/arifthei/innmetric-replit/pull/26). The proposal, demo and website describe a voluntary fee-free pilot, separate acceptance after evidence review and a supplier fund only in a separately approved phase. The archive keeps its own build and partner routes.
+
 ## 2026-12-03 · Fujairah Q&A
 
 Repinned `/fujairah/` to [app PR #23](https://github.com/arifthei/innmetric-replit/pull/23), which keeps the open question toggle inside its row. The `/collab/` and `/collab2/` pins are unchanged.
