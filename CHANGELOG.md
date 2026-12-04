@@ -1,5 +1,19 @@
 # Changelog
 
+## Unreleased · Fujairah integration
+
+Copy lint now rejects em and en dashes written as HTML entities or Unicode escapes. Repinned `/fujairah/`, `/collab/` and `/collab2/` to merged app PR #27 for the public copy correction.
+
+Repinned `/fujairah/`, `/collab/` and `/collab2/` to [app PR #26](https://github.com/arifthei/innmetric-replit/pull/26). The proposal, demo and website describe a voluntary fee-free pilot, separate acceptance after evidence review and a supplier fund only in a separately approved phase. The archive keeps its own build and partner routes.
+
+## 2026-12-03 · Fujairah Q&A
+
+Repinned `/fujairah/` to [app PR #23](https://github.com/arifthei/innmetric-replit/pull/23), which keeps the open question toggle inside its row. The `/collab/` and `/collab2/` pins are unchanged.
+
+## 2026-12-03 · Fujairah proposal
+
+Repinned `/fujairah/` to the integrated proposal from [app PR #22](https://github.com/arifthei/innmetric-replit/pull/22). Timeline and Scenario Calculator use the same adjustable pilot inputs. The proposal clarifies staffing assumptions, evidence and commercial terms, keeps later services outside the pilot and contains no scores or self-assessment. The `/collab/` and `/collab2/` pins are unchanged.
+
 ## 2026-12-02 · Fujairah proposal
 
 Removed personal names from the department-facing proposal. The questions tab is now Questions & Answers; outstanding commercial terms remain subject to agreement before signature.

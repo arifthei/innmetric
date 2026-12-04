@@ -11,22 +11,22 @@ import { t } from "@/lib/typeset";
 export const metadata: Metadata = pageMetadata({
   title: "Proposed tourism programme | InnMetric",
   description:
-    "A proposed tourism programme where departments hold collected contributions from verified hotel savings and fund improvements through local suppliers.",
+    "A proposed voluntary, free hotel pilot to improve booking paths and review changes in selling costs and room revenue.",
   path: "/tourism-programme/",
 });
 
 const RESPONSIBILITIES = [
   {
-    title: "Verify before collecting",
-    body: "InnMetric and the department jointly review the evidence and approve verified savings, contributions and fund payments. Contributions enter the pool only after savings are realised and the agreed amount is collected.",
+    title: "Check what changed",
+    body: "Hotels choose whether to join. InnMetric tests booking fixes and reports lower selling costs separately from additional room revenue. The Department reviews aggregate evidence.",
   },
   {
-    title: "Keep the fund with the department",
-    body: "The department would handle collections, agreed deductions and payments. Funds could support the contributing hotel or another hotel that needs assistance. Existing departmental support budgets stay separate and every allocation remains traceable.",
+    title: "Agree who holds the fund",
+    body: OVERVIEW.fundTerms,
   },
   {
     title: "Confirm the work",
-    body: "Local suppliers could provide repairs, training or other approved services. The hotel, department and InnMetric confirm the completed work against the agreed scope, with delivery and payment records kept together.",
+    body: "Local suppliers could provide repairs, training or other approved services. Confirm completed work against the agreed scope before payment and retain the delivery and payment records.",
   },
 ];
 
@@ -37,7 +37,7 @@ export default function TourismProgrammePage() {
       <PageHero eyebrow={OVERVIEW.tourismLabel} title={OVERVIEW.question}>
         <p className="lede">
           {t(
-            "A proposed programme for tourism departments: use a collected share of verified hotel savings to pay for improvements and local services. InnMetric would operate the checks and service work."
+            "InnMetric proposes a voluntary pilot to find and fix booking problems. The Department would introduce eligible hotels and review the evidence. It would not fund the pilot."
           )}
         </p>
       </PageHero>
@@ -45,7 +45,7 @@ export default function TourismProgrammePage() {
       <section className="section wash">
         <div className="frame stack">
           <Reveal className="intro">
-            <h2>{t("From hotel savings to local work.")}</h2>
+            <h2>{t("How the fund would pay for local work")}</h2>
             <p className="section-lead">{t(OVERVIEW.fundNote)}</p>
           </Reveal>
           <Reveal index={1}>
@@ -68,10 +68,9 @@ export default function TourismProgrammePage() {
           </Reveal>
           <Reveal className="intro" index={1}>
             <p>
-              {t(
-                "Hotels can separately buy InnMetric's services and monitoring subscriptions. Those fees stay separate from the programme pool. Programme terms and contribution rates would be agreed before a pilot."
-              )}
+              {t(OVERVIEW.paidService)}
             </p>
+            <Link className="inline" href="/fujairah/">Read the Fujairah pilot proposal</Link>
           </Reveal>
         </div>
       </section>

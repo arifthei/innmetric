@@ -1,5 +1,27 @@
 # Current handoff
 
+## Fujairah public copy follow-up
+
+On rewritten main `6bb2689`, the website's public copy and llms sources already contained no em or en dashes. Copy lint now also checks HTML entities and Unicode escapes. The three app manifests pin merged app PR #27 at `2ec72d7c2f1700ffd8dce798588076cfaf406b13` without changing the build targets.
+
+## Fujairah integration repin · 2026-12-04
+
+On website baseline `63b12b9` (PR #16), all three app manifests now pin [app PR #26](https://github.com/arifthei/innmetric-replit/pull/26) at `752c44bbe2d139e80b089f9612850de660c10c50`. Each route keeps its own build target. The website uses the same voluntary pilot and later fund wording as the proposal and demo.
+
+Copy lint, ESLint, form tests, exact-pin staging and the Next build passed. Local browser checks found no horizontal overflow on home, `/tourism-programme/`, `/fujairah/`, `/collab/` or `/collab2/` at 320, 375 and 1280 px. After publication, verify all three live `build.json` files and repeat the viewport checks.
+
+## Fujairah Q&A toggle · 2026-12-03
+
+`web/fujairah.source.json` pins [app PR #23](https://github.com/arifthei/innmetric-replit/pull/23) at merged main commit `a148971da2b570628b1902ca7fbd47e1c03c5fdd`. The app browser test found no horizontal overflow in expanded Q&A rows at 320, 375 and 1280 px.
+
+After the website main merge, verify [the live build metadata](https://innmetric.com/fujairah/build.json) and recheck the expanded Q&A rows at those three widths. The collaboration demo pins are unchanged.
+
+## Integrated Fujairah proposal · 2026-12-03
+
+`web/fujairah.source.json` now pins [app PR #22](https://github.com/arifthei/innmetric-replit/pull/22) at merged main commit `1fe9e86faef8e1e2cdbe3793958374d054aae35a`. The existing Netlify build stages this proposal separately from `/collab/` and `/collab2/`, whose pins are unchanged.
+
+After the website main merge, confirm [the live build metadata](https://innmetric.com/fujairah/build.json) reports the new pin, then verify the live proposal and linked planning controls at 320, 375 and 1280 px. Mert authorized release to main without a deploy preview.
+
 ## Fujairah proposal · 2026-12-02
 
 Public-wording correction: Mert requested institution-facing wording with personal names removed. The questions tab is now Questions & Answers and the commercial note says terms must be agreed before signature. The updated app build rejects personal names in its output. App PR #14 merged as `e226608ff040d45bf5234141928c5dfcb1ea9449`; the proposal pin now uses that merged revision. Republish via the existing GitHub flow; no Netlify changes.

@@ -34,7 +34,7 @@ export function BookingProblems() {
 
 export function TourismFlow() {
   return (
-    <ol className="tourism-flow" aria-label="Proposed flow of collected savings">
+    <ol className="tourism-flow" aria-label="Proposed flow for the local supplier fund">
       {OVERVIEW.steps.map((step) => (
         <li key={step.title}>
           <strong>{t(step.title)}</strong>

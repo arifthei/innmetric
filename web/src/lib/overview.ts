@@ -7,12 +7,14 @@ export const OVERVIEW = {
   hotelLabel: "B2B / Hotel services",
   hotelBody: "Hotels pay for fixes and monitoring subscriptions.",
   tourismLabel: "B2G / Proposed tourism programme",
-  fundNote: "InnMetric provides services. The department controls the pooled money.",
-  question: "Could one hotel's savings help improve another?",
+  fundNote: "The voluntary pilot collects no funds. In a separately approved phase, InnMetric could contribute a share of its own cleared service and performance fee receipts to approved local supplier work. Hotels pay nothing extra and the Department contributes nothing.",
+  fundTerms: "Fund holder (the Department or a neutral custodian), contribution share and timing: TBD (InnMetric finance and Department finance and legal).",
+  paidService: "After the free pilot and evidence review, recurring billing requires the hotel's separate signed acceptance. Any later performance agreement uses separate fee lines for independently verified cost savings and attributable revenue gain, without double counting. Monthly price, rates and AED cap: TBD (InnMetric commercial lead).",
+  question: "Could a fund pay for hotel repairs?",
   steps: [
-    { title: "Verified savings", detail: "Agreed share collected" },
-    { title: "Tourism Department", detail: "Holds and allocates the fund" },
-    { title: "Hotel improvements", detail: "Local suppliers get paid" },
+    { title: "Cleared InnMetric receipts", detail: "An agreed share could fund local work after separate approval" },
+    { title: "Approved fund holder", detail: "The Department or a neutral custodian" },
+    { title: "Local suppliers", detail: "The Department would approve payments for eligible work after delivery is confirmed" },
   ],
 } as const;
 
