@@ -2,7 +2,7 @@
 
 ## Fujairah public copy follow-up
 
-On rewritten main `6bb2689`, the website's public copy and llms sources already contained no em or en dashes. Copy lint now also checks HTML entities and Unicode escapes. This change does not repin the app. Keep the three `752c44b` pins when reconciling preview with main; advance them to the app copy fix only after it merges.
+On rewritten main `6bb2689`, the website's public copy and llms sources already contained no em or en dashes. Copy lint now also checks HTML entities and Unicode escapes. The three app manifests pin merged app PR #27 at `2ec72d7c2f1700ffd8dce798588076cfaf406b13` without changing the build targets.
 
 ## Fujairah integration repin · 2026-12-04
 
