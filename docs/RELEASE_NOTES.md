@@ -2,6 +2,8 @@
 
 ## Unreleased · Fujairah integration
 
+The website copy check now catches encoded em and en dashes. The website already had no long dashes in its published text sources.
+
 The Fujairah proposal and synthetic demo show a voluntary free pilot with no automatic billing. Ongoing service needs the hotel's separate signed acceptance after the evidence review. Later agreements keep cost savings and attributable revenue gains separate without counting the same gain twice. The pilot collects nothing for the local supplier fund. The historical demo remains at `/collab2/`.
 
 ## 2026-12-02 · Fujairah proposal

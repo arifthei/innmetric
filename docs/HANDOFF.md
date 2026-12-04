@@ -1,5 +1,9 @@
 # Current handoff
 
+## Fujairah public copy follow-up
+
+On rewritten main `6bb2689`, the website's public copy and llms sources already contained no em or en dashes. Copy lint now also checks HTML entities and Unicode escapes. The three app manifests pin merged app PR #27 at `2ec72d7c2f1700ffd8dce798588076cfaf406b13` without changing the build targets.
+
 ## Fujairah integration repin · 2026-12-04
 
 On website baseline `63b12b9` (PR #16), all three app manifests now pin [app PR #26](https://github.com/arifthei/innmetric-replit/pull/26) at `752c44bbe2d139e80b089f9612850de660c10c50`. Each route keeps its own build target. The website uses the same voluntary pilot and later fund wording as the proposal and demo.

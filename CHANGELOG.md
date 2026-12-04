@@ -2,6 +2,8 @@
 
 ## Unreleased · Fujairah integration
 
+Copy lint now rejects em and en dashes written as HTML entities or Unicode escapes. Repinned `/fujairah/`, `/collab/` and `/collab2/` to merged app PR #27 for the public copy correction.
+
 Repinned `/fujairah/`, `/collab/` and `/collab2/` to [app PR #26](https://github.com/arifthei/innmetric-replit/pull/26). The proposal, demo and website describe a voluntary fee-free pilot, separate acceptance after evidence review and a supplier fund only in a separately approved phase. The archive keeps its own build and partner routes.
 
 ## 2026-12-03 · Fujairah Q&A
