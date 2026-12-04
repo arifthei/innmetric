@@ -53,6 +53,9 @@ for (const config of configs) {
 }
 
 const localSource = process.env.COLLAB_SOURCE_DIR ? path.resolve(process.env.COLLAB_SOURCE_DIR) : null;
+if (process.env.NETLIFY === "true" && (localSource || process.env.COLLAB_SKIP_INSTALL === "1")) {
+  fail("Netlify builds must install and build the exact source pins without local overrides.");
+}
 const tempDirs = [];
 const checkouts = new Map();
 const installed = new Set();
