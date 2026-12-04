@@ -120,6 +120,7 @@ export default function HomePage() {
           <TourismFlow />
           <div className="intro">
             <p>{t(OVERVIEW.fundNote)}</p>
+            <p>{t(OVERVIEW.fundTerms)}</p>
             <Link className="inline" href="/tourism-programme/">Explore the proposed programme</Link>
           </div>
         </div>
