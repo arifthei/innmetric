@@ -46,8 +46,8 @@ function walk(dir, { skipWeb = false } = {}, out = []) {
 }
 
 function lintText(rel, text, { requireCta, ctaString = "Request a distribution review" }) {
-  if (text.includes("\u2014")) errors.push(`${rel}: em dash`);
-  if (text.includes("\u2013")) errors.push(`${rel}: en dash`);
+  if (/\u2014|&mdash;|&#(?:0*8212|x0*2014);?|\\u2014/i.test(text)) errors.push(`${rel}: em dash`);
+  if (/\u2013|&ndash;|&#(?:0*8211|x0*2013);?|\\u2013/i.test(text)) errors.push(`${rel}: en dash`);
   if (/, and\b/.test(text)) errors.push(`${rel}: Oxford comma (", and")`);
   if (/, or\b/.test(text)) errors.push(`${rel}: Oxford comma (", or")`);
   if (/\/tr\//i.test(text)) errors.push(`${rel}: public /tr/ link`);

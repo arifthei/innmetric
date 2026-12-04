@@ -39,6 +39,8 @@ Cursor's [project rule](../.cursor/rules/innmetric-handoff.mdc) makes this a sta
 
 **Devin follow-up:** From website main `63b12b9`, repinned the proposal, current demo and historical demo to merged app `752c44b`. The current demo no longer starts a subscription at pilot close. Exact-pin staging, the Next build, copy lint, ESLint and form tests passed. All five requested pages fit at 320, 375 and 1280 px locally. **Next:** Codex can verify build metadata and viewports after publication.
 
+**Devin copy follow-up:** Reviewed rewritten website main `6bb2689`. No long dashes were found in the website's published copy or llms sources. Copy lint now checks HTML entities and Unicode escapes as well as literal dashes. Copy lint, form tests and the Next build passed; ESLint passed with the generated demo bundles excluded. **Next:** Reconcile preview without reverting the `752c44b` pins; publish the app copy fix separately after app merge.
+
 ## Fujairah proposal · 2026-12-02
 
 **Public-wording correction:** Mert's latest instruction is to remove personal names from the department-facing proposal and publish it. Reviewed app `cebf493` and site `701e7e7`. App PR #14 changes the tab to Questions & Answers and makes the commercial note institution-facing without changing figures or TBD terms. App typecheck, proposal build and three output-isolation checks passed, including absence of personal names. App PR #14 merged as `e226608ff040d45bf5234141928c5dfcb1ea9449`; the site pin uses that merged revision. This copy-only correction does not reuse the earlier recording as evidence of the new wording.
