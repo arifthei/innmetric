@@ -37,6 +37,8 @@ Cursor's [project rule](../.cursor/rules/innmetric-handoff.mdc) makes this a sta
 
 **Checks:** Copy lint, pinned staging, the Next build and all eight Netlify Function tests passed. ESLint passed before staging and with the unchanged generated `public/fujairah/` bundle excluded; full ESLint after staging reports three errors in that bundle. Live viewport checks remain open; no production cutover was made.
 
+**Devin source repin:** Reviewed website preview `18f0cb7`. The three source pins now use the rewritten app commits and retain preview's distinct Fujairah version. All old and rewritten pinned app bundles matched byte for byte; pinned staging, copy lint, and the Next build passed on the main-based repin branch. **Next:** Review the preview repin. No deployment or live browser check was performed.
+
 ## Fujairah proposal · 2026-12-02
 
 **Public-wording correction:** Mert's latest instruction is to remove personal names from the department-facing proposal and publish it. Reviewed app `cebf493` and site `701e7e7`. App PR #14 changes the tab to Questions & Answers and makes the commercial note institution-facing without changing figures or TBD terms. App typecheck, proposal build and three output-isolation checks passed, including absence of personal names. App PR #14 merged as `e226608ff040d45bf5234141928c5dfcb1ea9449`; the site pin uses that merged revision. This copy-only correction does not reuse the earlier recording as evidence of the new wording.
