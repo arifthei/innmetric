@@ -1,5 +1,9 @@
 # Current handoff
 
+## Fujairah proposal repin
+
+From website main `a898b98`, only `/fujairah/` now pins merged app `0389aaef885679ebcdf8fce36dba821fc4940605`. Exact-pin staging, the staged copy gate, ESLint before staging, the copy-lint regression tests, form tests and the Next build passed locally. After merging, bring the changes into `preview` without dropping its exchange notes. Production verification of the live pin and 320, 375 and 1280 px layouts remains open.
+
 ## Fujairah public copy follow-up
 
 On rewritten main `6bb2689`, the website's public copy and llms sources already contained no em or en dashes. Copy lint now also checks HTML entities and Unicode escapes. The three app manifests pin merged app PR #27 at `2ec72d7c2f1700ffd8dce798588076cfaf406b13` without changing the build targets.
