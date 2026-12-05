@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-import { readdirSync, readFileSync, statSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join, relative, sep } from "node:path";
 
 const root = process.cwd();
@@ -88,6 +88,22 @@ for (const file of webFiles) {
   lintText(rel, readFileSync(file, "utf8"), { requireCta: false });
 }
 
+const fujairahDir = join(root, "web", "public", "fujairah");
+const fujairahStaged = existsSync(fujairahDir);
+const fujairahFiles = fujairahStaged
+  ? walk(fujairahDir).filter((file) => /\.(?:html|[cm]?js|css)$/.test(file))
+  : [];
+if (fujairahStaged || process.argv.includes("--require-fujairah")) {
+  if (!fujairahFiles.includes(join(fujairahDir, "index.html")) ||
+      !fujairahFiles.some((file) => /\.[cm]?js$/.test(file))) {
+    errors.push("web/public/fujairah: missing staged proposal HTML or JavaScript; run npm --prefix web run stage:collab");
+  }
+}
+for (const file of fujairahFiles) {
+  const rel = relative(root, file).split(sep).join("/");
+  lintText(rel, readFileSync(file, "utf8"), { requireCta: false });
+}
+
 if (webFiles.length) {
   const header = webFiles.find((file) =>
     relative(root, file).split(sep).join("/").endsWith("components/SiteHeader.tsx")
@@ -109,5 +125,5 @@ if (errors.length) {
 }
 
 console.log(
-  `lint-copy passed (${htmlFiles.length} HTML files, ${webFiles.length} web/src files)`
+  `lint-copy passed (${htmlFiles.length} HTML files, ${webFiles.length} web/src files, ${fujairahFiles.length} staged Fujairah files)`
 );

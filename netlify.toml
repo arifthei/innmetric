@@ -1,7 +1,7 @@
 [build]
   base = "web"
-  # stage:collab builds /collab/ (collab.source.json) and /collab2/ (collab2.source.json) into web/public/.
-  command = "npm --prefix .. run lint:copy && npm run stage:collab && npm run build"
+  # Stage the pinned /collab/, /collab2/ and /fujairah/ builds before checking public copy.
+  command = "npm run stage:collab && npm --prefix .. run lint:copy -- --require-fujairah && npm run build"
   publish = ".next"
   functions = "netlify/functions"
   edge_functions = "netlify/edge-functions"

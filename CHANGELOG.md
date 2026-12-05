@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased · Fujairah proposal repin
+
+Repinned only `/fujairah/` to [app PR #28](https://github.com/arifthei/innmetric-replit/pull/28). The site build now stages all pinned apps before copy lint and requires lint coverage of the staged Fujairah HTML, JavaScript and CSS.
+
 ## Unreleased · Fujairah integration
 
 Copy lint now rejects em and en dashes written as HTML entities or Unicode escapes. Repinned `/fujairah/`, `/collab/` and `/collab2/` to merged app PR #27 for the public copy correction.
