@@ -1,5 +1,9 @@
 # Release notes
 
+## Unreleased · Fujairah proposal repin
+
+The proposal distinguishes first-paid-month accrual from cash transferred to approved custody. The fictional calculator uses both cleared InnMetric fee streams, without example fund thresholds. It also adds annexes and reporting measures. The `/collab/` and `/collab2/` builds are unchanged. Copy lint now checks the staged proposal as part of the site build.
+
 ## Unreleased · Fujairah integration
 
 The website copy check now catches encoded em and en dashes. The website already had no long dashes in its published text sources.
