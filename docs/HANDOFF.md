@@ -2,7 +2,7 @@
 
 ## Fujairah preliminary terms · 2026-12-07
 
-On preview, only `/fujairah/` now pins [app PR #29](https://github.com/arifthei/innmetric-replit/pull/29) at branch commit `5e0a9bd91d9928c8358e270d599c1d13e83c7b70`. App PR #29 is open, not merged; Mert reviews and merges it. `web/src/lib/overview.ts` fund and pricing copy now matches the proposal. App proposal tests passed (21/21) and the changed copy was checked against the lint rules. Exact-pin staging, site lint, ESLint, the Next build and browser checks at 320, 375 and 1280 px could not run in this session (package installs unavailable) and remain open for Mert or the next agent. The email to Badreya with the PDF of the same terms waits in Tunahan's Gmail drafts until `/fujairah/` is live with this pin. Next: Mert merges app PR #29, repins to the merge commit if he prefers, runs the checks and authorizes the main cutover.
+On preview, only `/fujairah/` now pins [app PR #29](https://github.com/arifthei/innmetric-replit/pull/29) at branch commit `751fa5fced0595a93ddc6389a83b3e1524c85ce3`. App PR #29 is open, not merged; Mert reviews and merges it. `web/src/lib/overview.ts` fund and pricing copy now matches the proposal. App proposal tests passed (21/21) and the changed copy was checked against the lint rules. Exact-pin staging, site lint, ESLint, the Next build and browser checks at 320, 375 and 1280 px could not run in this session (package installs unavailable) and remain open for Mert or the next agent. The email to Badreya with the PDF of the same terms waits in Tunahan's Gmail drafts until `/fujairah/` is live with this pin. Next: Mert merges app PR #29, repins to the merge commit if he prefers, runs the checks and authorizes the main cutover.
 
 ## Fujairah proposal repin
 

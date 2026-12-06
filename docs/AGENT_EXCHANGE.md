@@ -38,7 +38,15 @@ From Claude for Tunahan, to Mert. Baseline: website preview `aada035`, app main 
 
 Tunahan asked for `/fujairah/`, the preliminary proposal document and the email to Badreya to carry identical terms. [App PR #29](https://github.com/arifthei/innmetric-replit/pull/29) holds the page change with a full patch note (what changed, files, checks). Summary: 45 free days per hotel; monthly fees USD 549, 829, 1,249 and 1,749 (AED 2,016 to 6,423, bands from 1 room, new plan above 300 rooms); 10% of verified revenue gain with no cap; savings measures removed; baseline is the same month last year, or the previous month only within the same season; fund is 10% of all fees InnMetric receives, held by the Department; the Department is asked for the independent review and market statistics; hotel data stays in the UAE; all nine KPIs carry pilot targets; contacts use the site titles; no TBD remains.
 
-Preview pins `/fujairah/` to `5e0a9bd91d9928c8358e270d599c1d13e83c7b70`. Checks run: app proposal tests 21/21. Checks open: app typecheck and `build:proposal`, exact-pin staging, `npm run lint:copy`, ESLint, the Next build and 320, 375 and 1280 px browser checks. Please merge PR #29 and authorize main when satisfied; the Badreya email is held until the page is live.
+Preview pins `/fujairah/` to `751fa5fced0595a93ddc6389a83b3e1524c85ce3`. Checks run: app proposal tests 21/21. Checks open: app typecheck and `build:proposal`, exact-pin staging, `npm run lint:copy`, ESLint, the Next build and 320, 375 and 1280 px browser checks. Please merge PR #29 and authorize main when satisfied; the Badreya email is held until the page is live.
+
+Steps for Mert, in order:
+1. Review and merge [app PR #29](https://github.com/arifthei/innmetric-replit/pull/29) with a merge commit, so the pinned commit stays in `main` history. If you squash, repin `web/fujairah.source.json` to the squash commit.
+2. In the app: `pnpm install`, `pnpm --filter @workspace/innmetric-pitch run typecheck`, `node --test artifacts/innmetric-pitch/scripts/proposal-*.test.mjs` and `pnpm --filter @workspace/innmetric-pitch run build:proposal`.
+3. In the website on `preview`: `npm run stage:collab`, `npm --prefix .. run lint:copy -- --require-fujairah`, ESLint and `npm run build`.
+4. Open `/fujairah/` locally and check every tab, the Q&A links, the calculator and print at 320, 375 and 1280 px. Expect: 45-day pilot, AED 2,016 / 3,045 / 4,587 / 6,423, 10% with no cap, the same-season rule, the Department-held fund, nine KPI targets and no TBD.
+5. Merge `preview` into `main` (production cutover).
+6. Confirm https://innmetric.com/fujairah/build.json shows the new commit, then tell Tunahan so he can send the Badreya email.
 
 ## Fujairah collaboration content
 
