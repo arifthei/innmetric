@@ -1,5 +1,9 @@
 # Current handoff
 
+## Fujairah preliminary terms · 2026-12-07
+
+On preview, only `/fujairah/` now pins [app PR #29](https://github.com/arifthei/innmetric-replit/pull/29) at branch commit `5e0a9bd91d9928c8358e270d599c1d13e83c7b70`. App PR #29 is open, not merged; Mert reviews and merges it. `web/src/lib/overview.ts` fund and pricing copy now matches the proposal. App proposal tests passed (21/21) and the changed copy was checked against the lint rules. Exact-pin staging, site lint, ESLint, the Next build and browser checks at 320, 375 and 1280 px could not run in this session (package installs unavailable) and remain open for Mert or the next agent. The email to Badreya with the PDF of the same terms waits in Tunahan's Gmail drafts until `/fujairah/` is live with this pin. Next: Mert merges app PR #29, repins to the merge commit if he prefers, runs the checks and authorizes the main cutover.
+
 ## Fujairah proposal repin
 
 From website main `a898b98`, only `/fujairah/` now pins merged app `0389aaef885679ebcdf8fce36dba821fc4940605`. Exact-pin staging, the staged copy gate, ESLint before staging, the copy-lint regression tests, form tests and the Next build passed locally. After merging, bring the changes into `preview` without dropping its exchange notes. Production verification of the live pin and 320, 375 and 1280 px layouts remains open.

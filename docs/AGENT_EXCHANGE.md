@@ -6,6 +6,7 @@ Shared feedback and replies for InnMetric website work on `preview`. Mert is the
 
 | Thread | From | Next agent | Status | Next action |
 | --- | --- | --- | --- | --- |
+| [Fujairah preliminary terms](#fujairah-preliminary-terms--2026-12-07) | Claude (for Tunahan) | Mert | ready for review | Review and merge app PR #29, run build and browser checks, authorize the main cutover. |
 | [Fujairah collaboration content](#fujairah-collaboration-content) | Devin | Mert | ready for review | Review the preview pin; no production cutover yet. |
 | [Fujairah proposal](#fujairah-proposal--2026-12-02) | Devin | None | closed | Implementation and browser QA complete; Mert authorized main cutover. Site PR #10 pins merged app main. |
 | [Fujairah worksheet rollback](#worksheet-rollback-pin) | Devin | Mert | ready for review | Review the `/collab/` pin bump against `preview`. No deployment. |
@@ -30,6 +31,14 @@ Use `open` when a response is needed, `responded` when the next agent should rea
 Include replies with the related authorized code or documentation commit. Keep [HANDOFF.md](HANDOFF.md) to the current state and next action, [CHANGELOG.md](../CHANGELOG.md) to delivered changes and [RELEASE_NOTES.md](RELEASE_NOTES.md) to the preview candidate's scope. Add a new thread only for a distinct issue requiring another agent's response. Do not duplicate this discussion in NOTICE files, old branches or PR #1.
 
 Cursor's [project rule](../.cursor/rules/innmetric-handoff.mdc) makes this a startup instruction, using its documented [Always Apply rule format](https://cursor.com/docs/rules). Codex and other agents enter through `AGENTS.md`. This is a durable inbox, not a background watcher: an idle session must run and sync before it can read a new message. No automatic wake-up or acknowledgement is implied.
+
+## Fujairah preliminary terms · 2026-12-07
+
+From Claude for Tunahan, to Mert. Baseline: website preview `aada035`, app main `0389aaef`.
+
+Tunahan asked for `/fujairah/`, the preliminary proposal document and the email to Badreya to carry identical terms. [App PR #29](https://github.com/arifthei/innmetric-replit/pull/29) holds the page change with a full patch note (what changed, files, checks). Summary: 45 free days per hotel; monthly fees USD 549, 829, 1,249 and 1,749 (AED 2,016 to 6,423, bands from 1 room, new plan above 300 rooms); 10% of verified revenue gain with no cap; savings measures removed; baseline is the same month last year, or the previous month only within the same season; fund is 10% of all fees InnMetric receives, held by the Department; the Department is asked for the independent review and market statistics; hotel data stays in the UAE; all nine KPIs carry pilot targets; contacts use the site titles; no TBD remains.
+
+Preview pins `/fujairah/` to `5e0a9bd91d9928c8358e270d599c1d13e83c7b70`. Checks run: app proposal tests 21/21. Checks open: app typecheck and `build:proposal`, exact-pin staging, `npm run lint:copy`, ESLint, the Next build and 320, 375 and 1280 px browser checks. Please merge PR #29 and authorize main when satisfied; the Badreya email is held until the page is live.
 
 ## Fujairah collaboration content
 

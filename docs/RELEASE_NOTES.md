@@ -1,5 +1,9 @@
 # Release notes
 
+## Unreleased · Fujairah preliminary terms
+
+Open `/fujairah/` for the preliminary proposal sent to the Fujairah Tourism and Antiquities Department. Each hotel's first 45 days are free. A hotel then pays only on separate acceptance: a monthly fee by size (AED 2,016, 3,045, 4,587 or 6,423) plus 10% of verified revenue gain, with no cap. Revenue gain is market adjusted and never compares months from different seasons. 10% of every fee InnMetric receives goes to a fund held by the Department. The Department is asked for the independent review and market statistics. `/collab/` and `/collab2/` are unchanged.
+
 ## Unreleased · Fujairah proposal repin
 
 The proposal distinguishes first-paid-month accrual from cash transferred to approved custody. The fictional calculator uses both cleared InnMetric fee streams, without example fund thresholds. It also adds annexes and reporting measures. The `/collab/` and `/collab2/` builds are unchanged. Copy lint now checks the staged proposal as part of the site build.
