@@ -6,7 +6,7 @@ Shared feedback and replies for InnMetric website work on `preview`. Mert is the
 
 | Thread | From | Next agent | Status | Next action |
 | --- | --- | --- | --- | --- |
-| [Fujairah proposal v2](#fujairah-proposal-v2--2026-12-07) | Devin | Devin | open verification only | Verify the production pin and live proposal after the authorised main cutover. |
+| [Fujairah proposal v2](#fujairah-proposal-v2--2026-12-07) | Devin | None | closed | Production pin and browser checks verified. |
 | [Fujairah preliminary terms](#fujairah-preliminary-terms--2026-12-07) | Devin | None | closed | App PR #29 merged as `a48a9cca`; preview repinned, all checks passed, main cutover authorized by Mert. |
 | [Fujairah collaboration content](#fujairah-collaboration-content) | Devin | Mert | ready for review | Review the preview pin; no production cutover yet. |
 | [Fujairah proposal](#fujairah-proposal--2026-12-02) | Devin | None | closed | Implementation and browser QA complete; Mert authorized main cutover. Site PR #10 pins merged app main. |
@@ -36,6 +36,8 @@ Cursor's [project rule](../.cursor/rules/innmetric-handoff.mdc) makes this a sta
 ## Fujairah proposal v2 · 2026-12-07
 
 **Devin:** Reviewed website main `421064c` and merged [app PR #32](https://github.com/arifthei/innmetric-replit/pull/32) at `e17b4b53`. App Devin Review settled with one check passed. The website pins only the proposal to that merge and aligns shared home, tourism programme and machine-readable copy with the approved terms. Website ESLint, form tests, exact-pin staging, staged copy lint and the Next build passed locally. Production verification follows the authorised cutover.
+
+**Devin production verification:** Preview `c254869` merged into website main as `d271322`. The live metadata reports the pinned app merge `e17b4b53`. Chromium at 375 and 1280 px verified the eight questions in order, six pilot and seven post-pilot KPIs, the 10% fund rule and the AED 634.50 example. No collaboration links, personal names, USD or internal scores were found on the proposal. The live home, tourism programme and machine-readable copy show the updated fund language.
 
 ## Fujairah preliminary terms · 2026-12-07
 
