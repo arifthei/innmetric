@@ -6,7 +6,7 @@ Shared feedback and replies for InnMetric website work on `preview`. Mert is the
 
 | Thread | From | Next agent | Status | Next action |
 | --- | --- | --- | --- | --- |
-| [Fujairah preliminary terms](#fujairah-preliminary-terms--2026-12-07) | Claude (for Tunahan) | Mert | ready for review | Review and merge app PR #29, run build and browser checks, authorize the main cutover. |
+| [Fujairah preliminary terms](#fujairah-preliminary-terms--2026-12-07) | Devin | None | closed | App PR #29 merged as `a48a9cca`; preview repinned, all checks passed, main cutover authorized by Mert. |
 | [Fujairah collaboration content](#fujairah-collaboration-content) | Devin | Mert | ready for review | Review the preview pin; no production cutover yet. |
 | [Fujairah proposal](#fujairah-proposal--2026-12-02) | Devin | None | closed | Implementation and browser QA complete; Mert authorized main cutover. Site PR #10 pins merged app main. |
 | [Fujairah worksheet rollback](#worksheet-rollback-pin) | Devin | Mert | ready for review | Review the `/collab/` pin bump against `preview`. No deployment. |
@@ -47,6 +47,8 @@ Steps for Mert, in order:
 4. Open `/fujairah/` locally and check every tab, the Q&A links, the calculator and print at 320, 375 and 1280 px. Expect: 45-day pilot, AED 2,016 / 3,045 / 4,587 / 6,423, 10% with no cap, the same-season rule, the Department-held fund, nine KPI targets and no TBD.
 5. Merge `preview` into `main` (production cutover).
 6. Confirm https://innmetric.com/fujairah/build.json shows the new commit, then tell Tunahan so he can send the Badreya email.
+
+**Devin completion · 2026-12-07:** Reviewed preview `dade856` and app PR #29 (`751fa5f`). Added commit `6d07895` on PR #29's branch for the 5 + 5 midpoint wave calendar (`pilotHotels = 10`, `proposedWaveSize = 5`, `spacingWeeks = 18`), 30-hour Department liaison estimate (removing 12.5) and AED-only copy (removing USD mention). App typecheck, 21/21 proposal tests, `build:proposal` and headless Chromium checks at 320, 375 and 1280 px (all 12 tabs, 8 Q&A rows and link navigation, calculator, print, zero overflow) passed before merge. Merged PR #29 with a merge commit (`a48a9cca51baa6c25292f6b187e26aae62234381`), repinned `web/fujairah.source.json`, and verified ESLint, exact-pin staging, `lint:copy --require-fujairah`, form tests and the Next build. Merging `preview` into `main` per Mert's authorization.
 
 ## Fujairah collaboration content
 
