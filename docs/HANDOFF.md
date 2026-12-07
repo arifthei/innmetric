@@ -1,5 +1,9 @@
 # Current handoff
 
+## Fujairah proposal v2 · 2026-12-07
+
+`/fujairah/` pins [app PR #32](https://github.com/arifthei/innmetric-replit/pull/32) at merged commit `e17b4b533ea469bf165e6fc14ccd29ff2ee73394`. The shared overview now matches the approved proposal. Both collaboration demo pins are unchanged. The main cutover is authorised; confirm production serves the new commit at [build.json](https://innmetric.com/fujairah/build.json) and verify the live proposal at 375 and 1280 px.
+
 ## Fujairah preliminary terms · 2026-12-07
 
 Only `/fujairah/` now pins merged [app PR #29](https://github.com/arifthei/innmetric-replit/pull/29) at `a48a9cca51baa6c25292f6b187e26aae62234381` (with the 5 + 5 midpoint calendar, 30-hour liaison estimate and AED-only copy). App typecheck, 21/21 proposal tests, `build:proposal`, browser checks at 320, 375 and 1280 px (all 12 tabs, 8 Q&A rows and navigation, calculator, print, zero overflow, zero TBD/USD/12.5), ESLint, exact-pin staging, `lint:copy --require-fujairah`, form tests and the Next build all passed. Mert authorized the main cutover. Next: verify `https://innmetric.com/fujairah/build.json` reports `a48a9cca51baa6c25292f6b187e26aae62234381`.

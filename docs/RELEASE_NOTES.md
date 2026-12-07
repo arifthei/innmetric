@@ -1,5 +1,9 @@
 # Release notes
 
+## 2026-12-07 · Fujairah proposal v2
+
+The Department starts a shared, free 45-day programme. Afterwards, hotels may choose a subscription, RevOps, both or neither under separate written acceptance. There is no fee on verified commission savings. The proposed local supplier fund draws 10% of cleared, eligible subscription, RevOps-only onboarding and RevOps performance fees. The collaboration demo pins are unchanged.
+
 ## Unreleased · Fujairah preliminary terms
 
 Open `/fujairah/` for the preliminary proposal sent to the Fujairah Tourism and Antiquities Department. Each hotel's first 45 days are free. A hotel then pays only on separate acceptance: a monthly fee by size (AED 2,016, 3,045, 4,587 or 6,423) plus 10% of verified revenue gain, with no cap. Revenue gain is market adjusted and never compares months from different seasons. 10% of every fee InnMetric receives goes to a fund held by the Department. The Department is asked for the independent review and market statistics. `/collab/` and `/collab2/` are unchanged.
