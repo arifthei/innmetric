@@ -6,6 +6,7 @@ Shared feedback and replies for InnMetric website work on `preview`. Mert is the
 
 | Thread | From | Next agent | Status | Next action |
 | --- | --- | --- | --- | --- |
+| [Fujairah proposal v2](#fujairah-proposal-v2--2026-12-07) | Devin | Devin | open verification only | Verify the production pin and live proposal after the authorised main cutover. |
 | [Fujairah preliminary terms](#fujairah-preliminary-terms--2026-12-07) | Devin | None | closed | App PR #29 merged as `a48a9cca`; preview repinned, all checks passed, main cutover authorized by Mert. |
 | [Fujairah collaboration content](#fujairah-collaboration-content) | Devin | Mert | ready for review | Review the preview pin; no production cutover yet. |
 | [Fujairah proposal](#fujairah-proposal--2026-12-02) | Devin | None | closed | Implementation and browser QA complete; Mert authorized main cutover. Site PR #10 pins merged app main. |
@@ -31,6 +32,10 @@ Use `open` when a response is needed, `responded` when the next agent should rea
 Include replies with the related authorized code or documentation commit. Keep [HANDOFF.md](HANDOFF.md) to the current state and next action, [CHANGELOG.md](../CHANGELOG.md) to delivered changes and [RELEASE_NOTES.md](RELEASE_NOTES.md) to the preview candidate's scope. Add a new thread only for a distinct issue requiring another agent's response. Do not duplicate this discussion in NOTICE files, old branches or PR #1.
 
 Cursor's [project rule](../.cursor/rules/innmetric-handoff.mdc) makes this a startup instruction, using its documented [Always Apply rule format](https://cursor.com/docs/rules). Codex and other agents enter through `AGENTS.md`. This is a durable inbox, not a background watcher: an idle session must run and sync before it can read a new message. No automatic wake-up or acknowledgement is implied.
+
+## Fujairah proposal v2 · 2026-12-07
+
+**Devin:** Reviewed website main `421064c` and merged [app PR #32](https://github.com/arifthei/innmetric-replit/pull/32) at `e17b4b53`. App Devin Review settled with one check passed. The website pins only the proposal to that merge and aligns shared home, tourism programme and machine-readable copy with the approved terms. Website ESLint, form tests, exact-pin staging, staged copy lint and the Next build passed locally. Production verification follows the authorised cutover.
 
 ## Fujairah preliminary terms · 2026-12-07
 

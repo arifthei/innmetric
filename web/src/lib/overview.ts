@@ -7,13 +7,13 @@ export const OVERVIEW = {
   hotelLabel: "B2B / Hotel services",
   hotelBody: "Hotels pay for fixes and monitoring subscriptions.",
   tourismLabel: "B2G / Proposed tourism programme",
-  fundNote: "InnMetric would set aside 10% of every fee it receives from a participating hotel for approved local supplier work. Nothing accrues during each hotel's free 45 days. Hotels pay nothing extra and the Department contributes nothing.",
-  fundTerms: "The Department would hold the fund in a separate account. InnMetric would transfer the balance once the account opens, then each quarter.",
-  paidService: "Each hotel's first 45 days are free. After that a hotel pays only if it signs a separate acceptance: a monthly fee by hotel size plus 10% of verified, market-adjusted revenue gain.",
+  fundNote: "InnMetric would set aside 10% of collected subscription, RevOps-only onboarding and RevOps performance fees for approved local supplier work. Only cleared receipts excluding VAT count, net of credits and refunds. Nothing accrues during the free pilot. Hotels pay nothing extra and the Department contributes nothing.",
+  fundTerms: "The proposal calls for the Department to hold the fund in a separate account. Once an authorised account opens, InnMetric would transfer the cleared balance and then transfer allocations quarterly.",
+  paidService: "The Department starts one free 45-day programme for all participating hotels. Afterwards, hotels may choose a subscription, revenue optimisation (RevOps), both or neither. Paid services require separate written acceptance. RevOps has an uncapped fee of 10% of eligible additional room revenue from the agreed work, adjusted for market change. RevOps-only has a three-month minimum and a one-off onboarding fee equal to half the monthly subscription for the hotel's room band, credited against later RevOps performance fees. InnMetric takes no fee on verified commission savings.",
   question: "Could a fund pay for hotel repairs?",
   steps: [
-    { title: "10% of InnMetric's fees", detail: "Set aside from every fee a participating hotel pays" },
-    { title: "Department-held fund", detail: "Kept in a separate Department account" },
+    { title: "10% of eligible receipts", detail: "From collected subscription, RevOps-only onboarding and performance fees" },
+    { title: "Proposed Department custody", detail: "Held in a separate account if agreed" },
     { title: "Local suppliers", detail: "The Department would approve payments for eligible work after delivery is confirmed" },
   ],
 } as const;

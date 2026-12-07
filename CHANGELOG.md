@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-07 · Fujairah proposal v2
+
+Repinned only `/fujairah/` to merged [app PR #32](https://github.com/arifthei/innmetric-replit/pull/32). The proposal uses a shared 45-day pilot, optional paid services, six pilot and seven post-pilot measures, and an AED scenario calculator. The website overview now matches the approved proposal terms, including the proposed fund's eligible receipts and custody.
+
 ## 2026-12-07 · Fujairah preliminary terms
 
 Repinned only `/fujairah/` to merged [app PR #29](https://github.com/arifthei/innmetric-replit/pull/29) at `a48a9cca51baa6c25292f6b187e26aae62234381`. The proposal now carries the preliminary terms agreed by Tunahan and Mert on 2026-12-06: 45 free days per hotel, monthly fees from AED 2,016 to AED 6,423 including a new plan for more than 300 rooms, 10% of verified revenue gain with no cap, a same-season baseline rule, a fund of 10% of InnMetric's fees held by the Department, concrete targets for all nine KPIs, a 5 + 5 midpoint wave calendar inside a 9 to 10 month programme and a 30-hour Department liaison estimate. Savings measures, USD mentions, 12.5-hour estimates and all TBD markers are removed. The home and tourism programme fund copy in `web/src/lib/overview.ts` now matches.
