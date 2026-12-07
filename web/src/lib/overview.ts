@@ -7,13 +7,13 @@ export const OVERVIEW = {
   hotelLabel: "B2B / Hotel services",
   hotelBody: "Hotels pay for fixes and monitoring subscriptions.",
   tourismLabel: "B2G / Proposed tourism programme",
-  fundNote: "The voluntary pilot collects no funds. In a separately approved phase, InnMetric could contribute a share of its own cleared service and performance fee receipts to approved local supplier work. Hotels pay nothing extra and the Department contributes nothing.",
-  fundTerms: "Fund holder (the Department or a neutral custodian), contribution share and timing: TBD (InnMetric finance and Department finance and legal).",
-  paidService: "After the free pilot and evidence review, recurring billing requires the hotel's separate signed acceptance. Any later performance agreement uses separate fee lines for independently verified cost savings and attributable revenue gain, without double counting. Monthly price, rates and AED cap: TBD (InnMetric commercial lead).",
+  fundNote: "InnMetric would set aside 10% of every fee it receives from a participating hotel for approved local supplier work. Nothing accrues during each hotel's free 45 days. Hotels pay nothing extra and the Department contributes nothing.",
+  fundTerms: "The Department would hold the fund in a separate account. InnMetric would transfer the balance once the account opens, then each quarter.",
+  paidService: "Each hotel's first 45 days are free. After that a hotel pays only if it signs a separate acceptance: a monthly fee by hotel size plus 10% of verified, market-adjusted revenue gain.",
   question: "Could a fund pay for hotel repairs?",
   steps: [
-    { title: "Cleared InnMetric receipts", detail: "An agreed share could fund local work after separate approval" },
-    { title: "Approved fund holder", detail: "The Department or a neutral custodian" },
+    { title: "10% of InnMetric's fees", detail: "Set aside from every fee a participating hotel pays" },
+    { title: "Department-held fund", detail: "Kept in a separate Department account" },
     { title: "Local suppliers", detail: "The Department would approve payments for eligible work after delivery is confirmed" },
   ],
 } as const;

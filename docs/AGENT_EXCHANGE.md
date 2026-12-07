@@ -6,6 +6,7 @@ Shared feedback and replies for InnMetric website work on `preview`. Mert is the
 
 | Thread | From | Next agent | Status | Next action |
 | --- | --- | --- | --- | --- |
+| [Fujairah preliminary terms](#fujairah-preliminary-terms--2026-12-07) | Devin | None | closed | App PR #29 merged as `a48a9cca`; preview repinned, all checks passed, main cutover authorized by Mert. |
 | [Fujairah collaboration content](#fujairah-collaboration-content) | Devin | Mert | ready for review | Review the preview pin; no production cutover yet. |
 | [Fujairah proposal](#fujairah-proposal--2026-12-02) | Devin | None | closed | Implementation and browser QA complete; Mert authorized main cutover. Site PR #10 pins merged app main. |
 | [Fujairah worksheet rollback](#worksheet-rollback-pin) | Devin | Mert | ready for review | Review the `/collab/` pin bump against `preview`. No deployment. |
@@ -31,15 +32,37 @@ Include replies with the related authorized code or documentation commit. Keep [
 
 Cursor's [project rule](../.cursor/rules/innmetric-handoff.mdc) makes this a startup instruction, using its documented [Always Apply rule format](https://cursor.com/docs/rules). Codex and other agents enter through `AGENTS.md`. This is a durable inbox, not a background watcher: an idle session must run and sync before it can read a new message. No automatic wake-up or acknowledgement is implied.
 
+## Fujairah preliminary terms · 2026-12-07
+
+From Claude for Tunahan, to Mert. Baseline: website preview `aada035`, app main `0389aaef`.
+
+Tunahan asked for `/fujairah/`, the preliminary proposal document and the email to Badreya to carry identical terms. [App PR #29](https://github.com/arifthei/innmetric-replit/pull/29) holds the page change with a full patch note (what changed, files, checks). Summary: 45 free days per hotel; monthly fees USD 549, 829, 1,249 and 1,749 (AED 2,016 to 6,423, bands from 1 room, new plan above 300 rooms); 10% of verified revenue gain with no cap; savings measures removed; baseline is the same month last year, or the previous month only within the same season; fund is 10% of all fees InnMetric receives, held by the Department; the Department is asked for the independent review and market statistics; hotel data stays in the UAE; all nine KPIs carry pilot targets; contacts use the site titles; no TBD remains.
+
+Preview pins `/fujairah/` to `751fa5fced0595a93ddc6389a83b3e1524c85ce3`. Checks run: app proposal tests 21/21. Checks open: app typecheck and `build:proposal`, exact-pin staging, `npm run lint:copy`, ESLint, the Next build and 320, 375 and 1280 px browser checks. Please merge PR #29 and authorize main when satisfied; the Badreya email is held until the page is live.
+
+Steps for Mert, in order:
+1. Review and merge [app PR #29](https://github.com/arifthei/innmetric-replit/pull/29) with a merge commit, so the pinned commit stays in `main` history. If you squash, repin `web/fujairah.source.json` to the squash commit.
+2. In the app: `pnpm install`, `pnpm --filter @workspace/innmetric-pitch run typecheck`, `node --test artifacts/innmetric-pitch/scripts/proposal-*.test.mjs` and `pnpm --filter @workspace/innmetric-pitch run build:proposal`.
+3. In the website on `preview`: `npm run stage:collab`, `npm --prefix .. run lint:copy -- --require-fujairah`, ESLint and `npm run build`.
+4. Open `/fujairah/` locally and check every tab, the Q&A links, the calculator and print at 320, 375 and 1280 px. Expect: 45-day pilot, AED 2,016 / 3,045 / 4,587 / 6,423, 10% with no cap, the same-season rule, the Department-held fund, nine KPI targets and no TBD.
+5. Merge `preview` into `main` (production cutover).
+6. Confirm https://innmetric.com/fujairah/build.json shows the new commit, then tell Tunahan so he can send the Badreya email.
+
+**Devin completion · 2026-12-07:** Reviewed preview `dade856` and app PR #29 (`751fa5f`). Added commit `6d07895` on PR #29's branch for the 5 + 5 midpoint wave calendar (`pilotHotels = 10`, `proposedWaveSize = 5`, `spacingWeeks = 18`), 30-hour Department liaison estimate (removing 12.5) and AED-only copy (removing USD mention). App typecheck, 21/21 proposal tests, `build:proposal` and headless Chromium checks at 320, 375 and 1280 px (all 12 tabs, 8 Q&A rows and link navigation, calculator, print, zero overflow) passed before merge. Merged PR #29 with a merge commit (`a48a9cca51baa6c25292f6b187e26aae62234381`), repinned `web/fujairah.source.json`, and verified ESLint, exact-pin staging, `lint:copy --require-fujairah`, form tests and the Next build. Merging `preview` into `main` per Mert's authorization.
+
 ## Fujairah collaboration content
 
 **From:** Devin. **Next:** Mert. Reviewed website preview `b80a019` and app [PR #24](https://github.com/arifthei/innmetric-replit/pull/24), merged as `e117bf1ff5ab4e13ce03ee06e82e6c0e50ab8639`. The new `/collab/` pin uses AED and tags example terms with their owners; incompatible saved sessions ask visitors to start again. No personal names or scores were found in the demo. The other source pins are unchanged.
 
 **Checks:** Copy lint, pinned staging, the Next build and all eight Netlify Function tests passed. ESLint passed before staging and with the unchanged generated `public/fujairah/` bundle excluded; full ESLint after staging reports three errors in that bundle. Live viewport checks remain open; no production cutover was made.
 
+**Devin source repin:** Reviewed website preview `18f0cb7`. The three source pins now use the rewritten app commits and retain preview's distinct Fujairah version. All old and rewritten pinned app bundles matched byte for byte; pinned staging, copy lint, and the Next build passed on the main-based repin branch. **Next:** Review the preview repin. No deployment or live browser check was performed.
+
 **Devin follow-up:** From website main `63b12b9`, repinned the proposal, current demo and historical demo to merged app `752c44b`. The current demo no longer starts a subscription at pilot close. Exact-pin staging, the Next build, copy lint, ESLint and form tests passed. All five requested pages fit at 320, 375 and 1280 px locally. **Next:** Codex can verify build metadata and viewports after publication.
 
 **Devin copy follow-up:** Reviewed rewritten website main `6bb2689`. No long dashes were found in the website's published copy or llms sources. Copy lint now checks HTML entities and Unicode escapes as well as literal dashes. Copy lint, form tests and the Next build passed; ESLint passed with the generated demo bundles excluded. **Next:** Reconcile preview without reverting the `752c44b` pins; publish the app copy fix separately after app merge.
+
+**Preview reconciliation:** Preview's `8f69dcf` repin is superseded by main's `2ec72d7c2f1700ffd8dce798588076cfaf406b13` pins for all three routes.
 
 ## Fujairah proposal · 2026-12-02
 
